@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+/*
+  Theme tokens. Change colours here and the rest of the site follows.
+  Palette taken from the Tide sample: ice, teal, and peach.
+*/
+:root {
+  --ice: #eef6f8;
+  --paper: #f7fbfd;
+  --ink: #0b1c28;
+  --muted: #5b6f7c;
+  --teal: #0f8f8a;
+  --teal-deep: #0a6e6a;
+  --teal-bright: #12a8a1;
+  --teal-mid: #1aa39b;
+  --peach: #ffb08a;
+  --peach-soft: #ffe8dc;
+  --peach-deep: #ff9d6e;
+  --peach-ink: #5a2d16;
+  --line: rgba(11, 28, 40, 0.1);
+  --white: #ffffff;
+  --grad-hero: linear-gradient(145deg, #dff4f5 0%, #eef6f8 38%, #ffe8dc 100%);
+  --grad-cta: linear-gradient(135deg, #12a8a1 0%, #0a6e6a 100%);
+  --grad-peach: linear-gradient(135deg, #ffc4a3 0%, #ff9d6e 100%);
+  --grad-card: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(247, 251, 253, 0.9));
+  --grad-page:
+    radial-gradient(ellipse 70% 50% at 90% -10%, rgba(255, 176, 138, 0.35), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 0% 20%, rgba(15, 143, 138, 0.16), transparent 50%),
+    linear-gradient(180deg, #e7f3f5 0%, var(--ice) 40%, #f4f8f9 100%);
+  --shadow-card: 0 14px 34px rgba(11, 28, 40, 0.06);
+  --shadow-cta: 0 12px 28px rgba(10, 110, 106, 0.25);
+  --background: var(--ice);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-ice: var(--ice);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-teal-bright: var(--teal-bright);
+  --color-peach: var(--peach);
+  --color-peach-soft: var(--peach-soft);
+  --color-peach-deep: var(--peach-deep);
+  --color-peach-ink: var(--peach-ink);
+  --color-line: var(--line);
+  --color-white: var(--white);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-punjabi: var(--font-gurmukhi);
+}
+
+html {
+  color-scheme: light;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  max-width: 100%;
+  overflow-x: clip;
+  color: var(--ink);
+  background: var(--grad-page);
+  font-family: var(--font-body), var(--font-gurmukhi), system-ui, sans-serif;
+  line-height: 1.45;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+.grid > *,
+.flex > * {
+  min-width: 0;
+}
+
+.overflow-x-auto {
+  max-width: 100%;
+  min-width: 0;
+  -webkit-overflow-scrolling: touch;
+}
+
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+.bg-hero {
+  background: var(--grad-hero);
+}
+
+.bg-cta {
+  background: var(--grad-cta);
+}
+
+.bg-peach-grad {
+  background: var(--grad-peach);
+}
+
+.bg-card {
+  background: var(--grad-card);
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-cta {
+  box-shadow: var(--shadow-cta);
+}
+
+.header-blur {
+  backdrop-filter: blur(14px);
+  background: color-mix(in srgb, var(--ice) 78%, transparent);
+}
+
+a,
+button,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+@media (pointer: coarse) {
+  button,
+  [type="submit"],
+  a.min-h-11 {
+    min-height: 44px;
+  }
+}
