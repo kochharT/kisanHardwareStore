@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { BrandStrip } from "@/components/BrandStrip";
 import { PendingLink } from "@/components/PendingLink";
 import { ProductCard } from "@/components/ProductCard";
-import { SiteImage } from "@/components/SiteImage";
-import { getBrands, getCategories, getGallery, getProducts, getSettings } from "@/lib/data";
+import { getBrands, getCategories, getProducts, getSettings } from "@/lib/data";
 import { mergeCopy } from "@/lib/copy";
 import { digitsOnly, pick } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -22,11 +21,10 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const lang = await getLang();
-  const [settings, categories, featured, gallery, brands] = await Promise.all([
+  const [settings, categories, featured, brands] = await Promise.all([
     getSettings(),
     getCategories(),
     getProducts({ featured: true }),
-    getGallery(),
     getBrands(),
   ]);
   const copy = mergeCopy(lang, settings);
@@ -69,13 +67,40 @@ export default async function HomePage() {
             {copy.whatsapp}
           </a>
         </div>
-        <nav className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-1" aria-label={copy.categories}>
+      </section>
+
+      <BrandStrip heading={copy.brands} brands={brands} lang={lang} />
+
+      {featured.length ? (
+        <section>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-2xl font-extrabold tracking-tight" data-edit="copy:featured">{copy.featured}</h2>
+            <PendingLink
+              href="/products"
+              spinner
+              className="bg-cta shadow-cta inline-flex min-h-11 items-center gap-2 rounded-full px-5 text-sm font-extrabold text-white"
+              data-edit="copy:allProducts"
+            >
+              {copy.allProducts}
+            </PendingLink>
+          </div>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((product) => (
+              <ProductCard key={product.id} product={product} lang={lang} copy={copy} />
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <section>
+        <h2 className="mb-3 text-xl font-extrabold tracking-tight" data-edit="copy:categories">{copy.categories}</h2>
+        <nav className="flex flex-wrap gap-2" aria-label={copy.categories}>
           {categories.map((category) => (
             <PendingLink
               key={category.id}
               href={`/categories/${category.slug}`}
               spinner
-              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white/75 px-3.5 text-sm font-extrabold"
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-extrabold"
               data-edit={`category:${category.id}`}
             >
               {pick(lang, category.name_en, category.name_pa)}
@@ -83,68 +108,6 @@ export default async function HomePage() {
           ))}
         </nav>
       </section>
-
-      <BrandStrip heading={copy.brands} brands={brands} lang={lang} />
-
-      <section>
-        <h2 className="mb-3 text-2xl font-extrabold tracking-tight" data-edit="copy:categories">{copy.categories}</h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {categories.map((category) => (
-            <PendingLink
-              key={category.id}
-              href={`/categories/${category.slug}`}
-              className="bg-card shadow-card overflow-hidden rounded-[22px] border border-line"
-              data-edit={`category:${category.id}`}
-            >
-              <SiteImage
-                path={category.image_path}
-                alt={pick(lang, category.name_en, category.name_pa)}
-                className="h-32 w-full object-cover"
-              />
-              <div className="p-4">
-                <h3 className="font-extrabold">{pick(lang, category.name_en, category.name_pa)}</h3>
-                <p className="text-sm text-muted">
-                  {pick(lang, category.description_en, category.description_pa)}
-                </p>
-              </div>
-            </PendingLink>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <div className="mb-3 flex items-end justify-between gap-3">
-          <h2 className="text-2xl font-extrabold tracking-tight" data-edit="copy:featured">{copy.featured}</h2>
-          <PendingLink href="/products" spinner className="inline-flex items-center gap-1.5 text-sm font-extrabold text-teal-deep" data-edit="copy:allProducts">
-            {copy.allProducts}
-          </PendingLink>
-        </div>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((product) => (
-            <ProductCard key={product.id} product={product} lang={lang} copy={copy} />
-          ))}
-        </div>
-      </section>
-
-      {gallery.length ? (
-        <section>
-          <h2 className="mb-3 text-2xl font-extrabold tracking-tight" data-edit="copy:gallery">{copy.gallery}</h2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {gallery.map((image) => (
-              <figure key={image.id} className="bg-card shadow-card overflow-hidden rounded-[22px] border border-line" data-edit={`gallery:${image.id}`}>
-                <SiteImage
-                  path={image.path}
-                  alt={pick(lang, image.caption_en, image.caption_pa)}
-                  className="h-44 w-full object-cover"
-                />
-                <figcaption className="p-3 text-sm font-bold text-muted">
-                  {pick(lang, image.caption_en, image.caption_pa)}
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </section>
-      ) : null}
     </div>
   );
 }

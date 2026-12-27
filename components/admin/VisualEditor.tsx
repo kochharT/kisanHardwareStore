@@ -19,7 +19,6 @@ const COPY_GROUPS: Record<string, EditableCopyKey[]> = {
   "copy:call": ["call"],
   "copy:whatsapp": ["whatsapp"],
   "copy:browse": ["browse"],
-  "copy:since1975": ["since1975"],
   "copy:categories": ["categories"],
   "copy:featured": ["featured"],
   "copy:brands": ["brands"],

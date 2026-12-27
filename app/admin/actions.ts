@@ -173,7 +173,7 @@ export async function saveProduct(formData: FormData): Promise<void> {
   }
 
   refresh();
-  if (!id && productId) redirect(`/admin/products/${productId}`);
+  redirect("/admin/products");
 }
 
 export async function deleteProduct(formData: FormData): Promise<void> {
