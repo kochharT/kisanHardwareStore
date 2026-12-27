@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { savePreviewSection } from "@/app/admin/actions";
 import { COPY_LABELS, EDITABLE_COPY_KEYS, type EditableCopyKey } from "@/lib/copy";
 import { t } from "@/lib/i18n";
-import type { Category, GalleryImage, Product, SiteSettings } from "@/lib/types";
+import type { Brand, Category, GalleryImage, Product, SiteSettings } from "@/lib/types";
 
 const PAGES = [
   { href: "/", label: "Home" },
@@ -21,6 +21,7 @@ const COPY_GROUPS: Record<string, EditableCopyKey[]> = {
   "copy:browse": ["browse"],
   "copy:categories": ["categories"],
   "copy:featured": ["featured"],
+  "copy:brands": ["brands"],
   "copy:allProducts": ["allProducts"],
   "copy:gallery": ["gallery"],
   "copy:about": ["about"],
@@ -93,12 +94,14 @@ export function VisualEditor({
   categories,
   products,
   gallery,
+  brands,
   copyReady,
 }: {
   settings: SiteSettings;
   categories: Category[];
   products: Product[];
   gallery: GalleryImage[];
+  brands: Brand[];
   copyReady: boolean;
 }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
@@ -130,6 +133,10 @@ export function VisualEditor({
   const image = useMemo(
     () => gallery.find((item) => section === `gallery:${item.id}`),
     [gallery, section],
+  );
+  const brand = useMemo(
+    () => brands.find((item) => section === `brand:${item.id}`),
+    [brands, section],
   );
 
   function openPath(next: string) {
@@ -168,7 +175,9 @@ export function VisualEditor({
                   ? product.name_en
                   : image
                     ? "Gallery caption"
-                    : "Click a section";
+                    : brand
+                      ? brand.name_en
+                      : "Click a section";
 
   return (
     <div className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
@@ -249,7 +258,7 @@ export function VisualEditor({
         ) : null}
         {!section ? (
           <p className="mt-2 text-sm text-muted">
-            Click the store name, banner, a category, a product, the footer, or any labelled text in the preview.
+            Click the store name, banner, a brand, a category, a product, the footer, or any labelled text in the preview.
           </p>
         ) : (
           <form action={onSave} className="mt-3 grid gap-3">
@@ -334,6 +343,25 @@ export function VisualEditor({
                 </label>
                 <a href={`/admin/products/${product.id}`} className="text-sm font-extrabold text-teal-deep">
                   Manage product images
+                </a>
+              </>
+            ) : null}
+            {brand ? (
+              <>
+                <Field label="Name (English)" name="name_en" defaultValue={brand.name_en} />
+                <Field label="Name (Punjabi)" name="name_pa" defaultValue={brand.name_pa} />
+                <Field label="Detail (English)" name="detail_en" defaultValue={brand.detail_en} />
+                <Field label="Detail (Punjabi)" name="detail_pa" defaultValue={brand.detail_pa} />
+                <label className="grid gap-1 text-sm font-bold">
+                  Logo
+                  <input name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+                </label>
+                <label className="flex items-center gap-2 text-sm font-bold">
+                  <input name="published" type="checkbox" defaultChecked={brand.published} />
+                  Published
+                </label>
+                <a href="/admin/brands" className="text-sm font-extrabold text-teal-deep">
+                  Manage all brands
                 </a>
               </>
             ) : null}

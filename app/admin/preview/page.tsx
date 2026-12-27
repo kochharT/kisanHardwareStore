@@ -1,12 +1,13 @@
 import { VisualEditor } from "@/components/admin/VisualEditor";
-import { getCategories, getGallery, getProducts, getSettings, siteCopyColumnsReady } from "@/lib/data";
+import { getBrands, getCategories, getGallery, getProducts, getSettings, siteCopyColumnsReady } from "@/lib/data";
 
 export default async function AdminPreviewPage() {
-  const [settings, categories, products, gallery, copyReady] = await Promise.all([
+  const [settings, categories, products, gallery, brands, copyReady] = await Promise.all([
     getSettings(),
     getCategories(true),
     getProducts({ includeHidden: true }),
     getGallery(true),
+    getBrands(true),
     siteCopyColumnsReady(),
   ]);
 
@@ -24,6 +25,7 @@ export default async function AdminPreviewPage() {
         categories={categories}
         products={products}
         gallery={gallery}
+        brands={brands}
         copyReady={copyReady}
       />
     </div>

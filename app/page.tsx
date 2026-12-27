@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BrandStrip } from "@/components/BrandStrip";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteImage } from "@/components/SiteImage";
-import { getCategories, getGallery, getProducts, getSettings } from "@/lib/data";
+import { getBrands, getCategories, getGallery, getProducts, getSettings } from "@/lib/data";
 import { mergeCopy } from "@/lib/copy";
 import { digitsOnly, pick } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
@@ -21,11 +22,12 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const lang = await getLang();
-  const [settings, categories, featured, gallery] = await Promise.all([
+  const [settings, categories, featured, gallery, brands] = await Promise.all([
     getSettings(),
     getCategories(),
     getProducts({ featured: true }),
     getGallery(),
+    getBrands(),
   ]);
   const copy = mergeCopy(lang, settings);
 
@@ -79,6 +81,8 @@ export default async function HomePage() {
           ))}
         </nav>
       </section>
+
+      <BrandStrip heading={copy.brands} brands={brands} lang={lang} />
 
       <section>
         <h2 className="mb-3 text-2xl font-extrabold tracking-tight" data-edit="copy:categories">{copy.categories}</h2>

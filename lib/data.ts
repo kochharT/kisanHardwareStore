@@ -1,6 +1,6 @@
-import { demoCategories, demoGallery, demoProducts, demoSettings } from "./demo";
+import { demoBrands, demoCategories, demoGallery, demoProducts, demoSettings } from "./demo";
 import { hasSupabaseEnv } from "./supabase/env";
-import type { Category, Enquiry, GalleryImage, Product, ProductImage, SiteSettings } from "./types";
+import type { Brand, Category, Enquiry, GalleryImage, Product, ProductImage, SiteSettings } from "./types";
 
 async function db() {
   const { createClient } = await import("./supabase/server");
@@ -106,6 +106,24 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 export async function getProductById(id: string): Promise<Product | null> {
   const products = await getProducts({ includeHidden: true });
   return products.find((product) => product.id === id) ?? null;
+}
+
+export async function getBrands(includeHidden = false): Promise<Brand[]> {
+  const fallback = includeHidden ? demoBrands : demoBrands.filter((brand) => brand.published);
+  if (!hasSupabaseEnv()) return fallback;
+  const supabase = await db();
+  let query = supabase.from("brands").select("*").order("sort_order");
+  if (!includeHidden) query = query.eq("published", true);
+  const { data, error } = await query;
+  if (error || !data) return fallback;
+  return data as Brand[];
+}
+
+export async function brandsTableReady() {
+  if (!hasSupabaseEnv()) return false;
+  const supabase = await db();
+  const { error } = await supabase.from("brands").select("id").limit(1);
+  return !error;
 }
 
 export async function getGallery(includeHidden = false): Promise<GalleryImage[]> {

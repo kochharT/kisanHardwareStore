@@ -23,7 +23,7 @@ Without Supabase keys, the public pages use the built-in sample catalog. Admin e
 ## Supabase setup
 
 1. Create a Supabase project.
-2. Run `supabase/migrations/001_initial.sql` in the SQL editor.
+2. Run `supabase/migrations/001_initial.sql` in the SQL editor. If the project already exists, also run `002_site_copy.sql` and `003_brands.sql`.
 3. Copy the project URL and anon key into `.env.local`.
 4. In Authentication, create the admin user with email and password. Turn off public sign-ups if that setting is available.
 5. Promote that user:
@@ -32,7 +32,7 @@ Without Supabase keys, the public pages use the built-in sample catalog. Admin e
 update public.profiles set role = 'admin' where email = 'you@example.com';
 ```
 
-6. Sign in at `/login`, then manage categories, products, images, gallery, settings, and enquiries at `/admin`.
+6. Sign in at `/login`, then manage categories, products, brands, images, gallery, settings, and enquiries at `/admin`.
 
 ## Routes
 

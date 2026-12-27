@@ -196,6 +196,58 @@ export async function deleteProductImage(formData: FormData): Promise<void> {
   refresh();
 }
 
+export async function saveBrand(formData: FormData): Promise<void> {
+  const supabase = await adminClient();
+  const id = str(formData, "id", 80);
+  const nameEn = str(formData, "name_en", 80);
+  if (!nameEn) throw new Error("English name is required.");
+  const payload = {
+    name_en: nameEn,
+    name_pa: str(formData, "name_pa", 80),
+    detail_en: str(formData, "detail_en", 80),
+    detail_pa: str(formData, "detail_pa", 80),
+    sort_order: Number.parseInt(str(formData, "sort_order", 8), 10) || 0,
+    published: checked(formData, "published"),
+  };
+
+  let brandId = id;
+  let previousPath = "";
+  if (id) {
+    const current = await supabase.from("brands").select("logo_path").eq("id", id).maybeSingle();
+    previousPath = (current.data?.logo_path as string | null) ?? "";
+    const { error } = await supabase.from("brands").update(payload).eq("id", id);
+    if (error) throw new Error(error.message);
+  } else {
+    const { data, error } = await supabase.from("brands").insert(payload).select("id").single();
+    if (error) throw new Error(error.message);
+    brandId = data.id as string;
+  }
+
+  const file = formData.get("image");
+  if (brandId && file instanceof File && file.size > 0) {
+    const path = await storeImage(`brands/${brandId}`, file);
+    const { error } = await supabase.from("brands").update({ logo_path: path }).eq("id", brandId);
+    if (error) throw new Error(error.message);
+    if (previousPath && !previousPath.startsWith("/")) {
+      await supabase.storage.from("site-images").remove([previousPath]);
+    }
+  }
+  refresh();
+}
+
+export async function deleteBrand(formData: FormData): Promise<void> {
+  const supabase = await adminClient();
+  const id = str(formData, "id", 80);
+  const current = await supabase.from("brands").select("logo_path").eq("id", id).maybeSingle();
+  const path = (current.data?.logo_path as string | null) ?? "";
+  const { error } = await supabase.from("brands").delete().eq("id", id);
+  if (error) throw new Error(error.message);
+  if (path && !path.startsWith("/")) {
+    await supabase.storage.from("site-images").remove([path]);
+  }
+  refresh();
+}
+
 export async function saveGalleryImage(formData: FormData): Promise<void> {
   const supabase = await adminClient();
   const file = formData.get("image");
@@ -378,6 +430,48 @@ export async function savePreviewSection(formData: FormData): Promise<ActionResu
       })
       .eq("id", id);
     if (error) return { ok: false, error: error.message };
+    refresh();
+    return { ok: true };
+  }
+
+  if (section.startsWith("brand:")) {
+    const supabase = await adminClient();
+    const id = section.slice("brand:".length);
+    const nameEn = str(formData, "name_en", 80);
+    if (!nameEn) return { ok: false, error: "English name is required." };
+    const current = await supabase.from("brands").select("logo_path").eq("id", id).maybeSingle();
+    if (current.error) {
+      return {
+        ok: false,
+        error: "Run supabase/migrations/003_brands.sql in the Supabase SQL editor, then save again.",
+      };
+    }
+    const { error } = await supabase
+      .from("brands")
+      .update({
+        name_en: nameEn,
+        name_pa: str(formData, "name_pa", 80),
+        detail_en: str(formData, "detail_en", 80),
+        detail_pa: str(formData, "detail_pa", 80),
+        published: checked(formData, "published"),
+      })
+      .eq("id", id);
+    if (error) return { ok: false, error: error.message };
+
+    const file = formData.get("image");
+    if (file instanceof File && file.size > 0) {
+      try {
+        const path = await storeImage(`brands/${id}`, file);
+        const logoUpdate = await supabase.from("brands").update({ logo_path: path }).eq("id", id);
+        if (logoUpdate.error) return { ok: false, error: logoUpdate.error.message };
+        const previousPath = (current.data?.logo_path as string | null) ?? "";
+        if (previousPath && !previousPath.startsWith("/")) {
+          await supabase.storage.from("site-images").remove([previousPath]);
+        }
+      } catch (error) {
+        return { ok: false, error: error instanceof Error ? error.message : "Could not save the logo." };
+      }
+    }
     refresh();
     return { ok: true };
   }

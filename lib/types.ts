@@ -64,6 +64,17 @@ export type Product = {
   category_slug?: string;
 };
 
+export type Brand = {
+  id: string;
+  name_en: string;
+  name_pa: string;
+  detail_en: string;
+  detail_pa: string;
+  logo_path: string | null;
+  sort_order: number;
+  published: boolean;
+};
+
 export type GalleryImage = {
   id: string;
   path: string;

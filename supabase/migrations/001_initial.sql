@@ -133,6 +133,18 @@ create table public.gallery_images (
   published boolean not null default true
 );
 
+create table public.brands (
+  id uuid primary key default gen_random_uuid(),
+  name_en text not null,
+  name_pa text not null default '',
+  detail_en text not null default '',
+  detail_pa text not null default '',
+  logo_path text,
+  sort_order int not null default 0,
+  published boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
 create table public.enquiries (
   id uuid primary key default gen_random_uuid(),
   name text not null check (char_length(name) between 2 and 80),
@@ -150,6 +162,7 @@ alter table public.categories enable row level security;
 alter table public.products enable row level security;
 alter table public.product_images enable row level security;
 alter table public.gallery_images enable row level security;
+alter table public.brands enable row level security;
 alter table public.enquiries enable row level security;
 
 create policy "settings_public_read" on public.site_settings for select using (true);
@@ -180,6 +193,11 @@ create policy "product_images_admin_write" on public.product_images for all to a
 create policy "gallery_read" on public.gallery_images for select
   using (published or public.is_admin());
 create policy "gallery_admin_write" on public.gallery_images for all to authenticated
+  using (public.is_admin()) with check (public.is_admin());
+
+create policy "brands_read" on public.brands for select
+  using (published or public.is_admin());
+create policy "brands_admin_write" on public.brands for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
 create policy "enquiries_insert" on public.enquiries for insert
@@ -277,3 +295,15 @@ from public.products;
 insert into public.gallery_images (path, caption_en, caption_pa, sort_order) values
   ('/demo/shop-front.svg', 'Hardware for the farm and the house', 'ਖੇਤ ਅਤੇ ਘਰ ਲਈ ਹਾਰਡਵੇਅਰ', 1),
   ('/demo/shop-shelves.svg', 'Sanitary and electrical fittings', 'ਸੈਨੀਟਰੀ ਅਤੇ ਬਿਜਲੀ ਦੀਆਂ ਫਿਟਿੰਗਾਂ', 2);
+
+insert into public.brands (id, name_en, name_pa, detail_en, detail_pa, logo_path, sort_order) values
+  ('b1111111-1111-1111-1111-111111111111', 'Lubi', 'Lubi', 'Pumps', 'ਪੰਪ', '/brands/lubi.svg', 1),
+  ('b1111111-1111-1111-1111-111111111112', 'Boparai', 'Boparai', 'Electrical', 'ਬਿਜਲੀ', '/brands/boparai.webp', 2),
+  ('b1111111-1111-1111-1111-111111111113', 'RR Signature', 'RR Signature', 'Fans and lights', 'ਪੱਖੇ ਅਤੇ ਲਾਈਟਾਂ', '/brands/rr-signature.jpg', 3),
+  ('b1111111-1111-1111-1111-111111111114', 'Aashirwad', 'Aashirwad', 'Pipe fittings', 'ਪਾਈਪ ਫਿਟਿੰਗਾਂ', '/brands/ashirvad.webp', 4),
+  ('b1111111-1111-1111-1111-111111111115', 'Fine', 'Fine', 'Switches', 'ਸਵਿੱਚ', '/brands/fine.png', 5),
+  ('b1111111-1111-1111-1111-111111111116', 'Nandini', 'Nandini', 'Gardening pipes', 'ਬਾਗਬਾਨੀ ਪਾਈਪ', null, 6),
+  ('b1111111-1111-1111-1111-111111111117', 'Orient Electric', 'Orient Electric', 'Electrical', 'ਬਿਜਲੀ', '/brands/orient.jpg', 7),
+  ('b1111111-1111-1111-1111-111111111118', 'Finolex', 'Finolex', 'Pipes and fittings', 'ਪਾਈਪ ਅਤੇ ਫਿਟਿੰਗਾਂ', '/brands/finolex.jpg', 8),
+  ('b1111111-1111-1111-1111-111111111119', 'Ravindra', 'Ravindra', 'Pipes and fittings', 'ਪਾਈਪ ਅਤੇ ਫਿਟਿੰਗਾਂ', '/brands/ravindra.jpg', 9),
+  ('b1111111-1111-1111-1111-111111111120', 'Havells', 'Havells', 'Electrical', 'ਬਿਜਲੀ', '/brands/havells.jpg', 10);

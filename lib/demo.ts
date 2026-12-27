@@ -1,4 +1,4 @@
-import type { Category, GalleryImage, Product, SiteSettings } from "./types";
+import type { Brand, Category, GalleryImage, Product, SiteSettings } from "./types";
 
 export const demoSettings: SiteSettings = {
   store_name: "Kisan Hardware Store",
@@ -263,6 +263,19 @@ export const demoProducts: Product[] = [
     sort_order: 3,
     image: "/demo/nails.svg",
   }),
+];
+
+export const demoBrands: Brand[] = [
+  { id: "brand-lubi", name_en: "Lubi", name_pa: "Lubi", detail_en: "Pumps", detail_pa: "ਪੰਪ", logo_path: "/brands/lubi.svg", sort_order: 1, published: true },
+  { id: "brand-boparai", name_en: "Boparai", name_pa: "Boparai", detail_en: "Electrical", detail_pa: "ਬਿਜਲੀ", logo_path: "/brands/boparai.webp", sort_order: 2, published: true },
+  { id: "brand-rr", name_en: "RR Signature", name_pa: "RR Signature", detail_en: "Fans and lights", detail_pa: "ਪੱਖੇ ਅਤੇ ਲਾਈਟਾਂ", logo_path: "/brands/rr-signature.jpg", sort_order: 3, published: true },
+  { id: "brand-ashirvad", name_en: "Aashirwad", name_pa: "Aashirwad", detail_en: "Pipe fittings", detail_pa: "ਪਾਈਪ ਫਿਟਿੰਗਾਂ", logo_path: "/brands/ashirvad.webp", sort_order: 4, published: true },
+  { id: "brand-fine", name_en: "Fine", name_pa: "Fine", detail_en: "Switches", detail_pa: "ਸਵਿੱਚ", logo_path: "/brands/fine.png", sort_order: 5, published: true },
+  { id: "brand-nandini", name_en: "Nandini", name_pa: "Nandini", detail_en: "Gardening pipes", detail_pa: "ਬਾਗਬਾਨੀ ਪਾਈਪ", logo_path: null, sort_order: 6, published: true },
+  { id: "brand-orient", name_en: "Orient Electric", name_pa: "Orient Electric", detail_en: "Electrical", detail_pa: "ਬਿਜਲੀ", logo_path: "/brands/orient.jpg", sort_order: 7, published: true },
+  { id: "brand-finolex", name_en: "Finolex", name_pa: "Finolex", detail_en: "Pipes and fittings", detail_pa: "ਪਾਈਪ ਅਤੇ ਫਿਟਿੰਗਾਂ", logo_path: "/brands/finolex.jpg", sort_order: 8, published: true },
+  { id: "brand-ravindra", name_en: "Ravindra", name_pa: "Ravindra", detail_en: "Pipes and fittings", detail_pa: "ਪਾਈਪ ਅਤੇ ਫਿਟਿੰਗਾਂ", logo_path: "/brands/ravindra.jpg", sort_order: 9, published: true },
+  { id: "brand-havells", name_en: "Havells", name_pa: "Havells", detail_en: "Electrical", detail_pa: "ਬਿਜਲੀ", logo_path: "/brands/havells.jpg", sort_order: 10, published: true },
 ];
 
 export const demoGallery: GalleryImage[] = [
