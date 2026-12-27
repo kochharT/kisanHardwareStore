@@ -1,4 +1,5 @@
 import { setLanguage } from "@/app/actions";
+import { HeritageMark } from "@/components/HeritageMark";
 import { LanguageSwitch } from "@/components/LanguageSwitch";
 import { PendingLink } from "@/components/PendingLink";
 import { Logo } from "@/components/Logo";
@@ -17,9 +18,10 @@ export function Header({ settings, lang }: { settings: SiteSettings; lang: Lang 
 
   return (
     <header className="header-blur sticky top-0 z-20 border-b border-line">
-      <div className="mx-auto flex min-h-[76px] w-full max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-2 px-3.5 py-2.5 sm:px-4">
-        <PendingLink href="/" className="mx-auto shrink-0 sm:mx-0 sm:mr-auto" data-edit="settings:store">
+      <div className="mx-auto flex min-h-[84px] w-full max-w-[1100px] flex-wrap items-center gap-x-4 gap-y-2 px-3.5 py-2.5 sm:min-h-[92px] sm:px-4">
+        <PendingLink href="/" className="mx-auto flex shrink-0 items-center gap-2 sm:mx-0 sm:mr-auto sm:gap-2.5" data-edit="settings:store">
           <Logo name={settings.store_name} />
+          <HeritageMark copy={copy} lang={lang} />
         </PendingLink>
         <div className="ml-auto flex w-full flex-wrap items-center justify-center gap-x-3 gap-y-2 sm:w-auto sm:justify-end">
           <nav className="flex flex-wrap items-center justify-center gap-x-1 gap-y-1 text-sm font-bold text-muted sm:gap-3" data-edit="copy:nav">

@@ -104,6 +104,60 @@ textarea {
   background: var(--grad-hero);
 }
 
+.heritage-seal {
+  display: inline-grid;
+  width: 4.35rem;
+  height: 4.35rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid #12324a;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px #12324a;
+  padding: 5px;
+}
+
+.heritage-seal-ring {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-content: center;
+  justify-items: center;
+  gap: 1px;
+  border-radius: 50%;
+  line-height: 1;
+  text-align: center;
+}
+
+.heritage-seal-since {
+  color: #3d5d73;
+  font-size: 0.72rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.heritage-seal-year {
+  color: #0a6e6a;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+@media (min-width: 640px) {
+  .heritage-seal {
+    width: 4.85rem;
+    height: 4.85rem;
+  }
+
+  .heritage-seal-since {
+    font-size: 0.8rem;
+  }
+
+  .heritage-seal-year {
+    font-size: 1.38rem;
+  }
+}
+
 .bg-cta {
   background: var(--grad-cta);
 }

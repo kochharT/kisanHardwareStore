@@ -59,6 +59,7 @@ export function storeJsonLd(settings: SiteSettings) {
     "@type": "HardwareStore",
     name: settings.store_name,
     description: settings.about_en || STORE_DESCRIPTION,
+    foundingDate: "1975",
     url: siteUrl(),
     telephone: settings.phone,
     image: absoluteUrl("/icon.png"),
