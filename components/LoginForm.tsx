@@ -13,7 +13,9 @@ export function LoginForm({ nextPath, configured }: { nextPath: string; configur
     router.prefetch(nextPath);
   }, [nextPath, router]);
 
-  async function onSubmit(formData: FormData) {
+  async function onSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
     setError("");
     if (!configured) {
       setError("Supabase is not configured yet.");
@@ -53,7 +55,7 @@ export function LoginForm({ nextPath, configured }: { nextPath: string; configur
   }
 
   return (
-    <form action={onSubmit} className="grid gap-3">
+    <form onSubmit={onSubmit} className="grid gap-3">
       <label className="grid gap-1 text-sm font-bold">
         Email
         <input
