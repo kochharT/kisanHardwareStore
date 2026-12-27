@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
 import { PreviewBridge } from "@/components/PreviewBridge";
+import { SiteChrome } from "@/components/SiteChrome";
 import { getProfile } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { getLang } from "@/lib/lang";
@@ -74,11 +75,12 @@ export default async function RootLayout({
       <body className={`${body.variable} ${gurmukhi.variable} antialiased`}>
         {canPreview ? <PreviewBridge /> : null}
         <JsonLd data={storeJsonLd(settings)} />
-        <Header settings={settings} lang={lang} />
-        <main className="mx-auto min-h-[70vh] w-full max-w-[1100px] px-3.5 py-5 sm:px-4 sm:py-6">
+        <SiteChrome
+          header={<Header settings={settings} lang={lang} />}
+          footer={<Footer settings={settings} lang={lang} />}
+        >
           {children}
-        </main>
-        <Footer settings={settings} lang={lang} />
+        </SiteChrome>
       </body>
     </html>
   );

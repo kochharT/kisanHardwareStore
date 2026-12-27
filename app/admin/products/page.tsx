@@ -1,4 +1,4 @@
-import { saveProduct } from "@/app/admin/actions";
+import { deleteProduct, saveProduct } from "@/app/admin/actions";
 import { PendingLink } from "@/components/PendingLink";
 import { SubmitButton } from "@/components/SubmitButton";
 import { Area, Check, Field } from "@/components/admin/Fields";
@@ -47,14 +47,23 @@ export default async function AdminProductsPage() {
       </section>
       <ul className="grid gap-2">
         {products.map((product) => (
-          <li key={product.id}>
+          <li
+            key={product.id}
+            className="bg-card flex flex-wrap items-center gap-3 rounded-2xl border border-line px-4 py-3"
+          >
             <PendingLink
               href={`/admin/products/${product.id}`}
-              className="bg-card flex items-center justify-between rounded-2xl border border-line px-4 py-3 font-bold"
+              className="flex min-w-0 flex-1 items-center justify-between gap-3 font-bold"
             >
               <span className="min-w-0 break-words">{product.name_en}</span>
-              <span className="text-sm text-muted">{product.published ? "Published" : "Hidden"}</span>
+              <span className="shrink-0 text-sm text-muted">{product.published ? "Published" : "Hidden"}</span>
             </PendingLink>
+            <form action={deleteProduct}>
+              <input type="hidden" name="id" value={product.id} />
+              <SubmitButton pendingLabel="Removing…" className="text-sm font-extrabold text-peach-ink">
+                Remove
+              </SubmitButton>
+            </form>
           </li>
         ))}
       </ul>
