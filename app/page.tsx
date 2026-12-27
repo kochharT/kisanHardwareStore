@@ -3,7 +3,8 @@ import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteImage } from "@/components/SiteImage";
 import { getCategories, getGallery, getProducts, getSettings } from "@/lib/data";
-import { digitsOnly, pick, t } from "@/lib/i18n";
+import { mergeCopy } from "@/lib/copy";
+import { digitsOnly, pick } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { STORE_DESCRIPTION, pageMetadata } from "@/lib/seo";
 
@@ -20,17 +21,17 @@ export const metadata: Metadata = {
 
 export default async function HomePage() {
   const lang = await getLang();
-  const copy = t(lang);
   const [settings, categories, featured, gallery] = await Promise.all([
     getSettings(),
     getCategories(),
     getProducts({ featured: true }),
     getGallery(),
   ]);
+  const copy = mergeCopy(lang, settings);
 
   return (
     <div className="grid gap-8">
-      <section className="bg-hero min-w-0 rounded-[28px] border border-white/70 p-5 shadow-card md:p-9">
+      <section className="bg-hero min-w-0 rounded-[28px] border border-white/70 p-5 shadow-card md:p-9" data-edit="settings:hero">
         <p className="mb-2 text-xs font-extrabold uppercase tracking-[0.14em] text-teal-deep">
           {pick(lang, settings.hero_kicker_en, settings.hero_kicker_pa)}
         </p>
@@ -44,12 +45,14 @@ export default async function HomePage() {
           <Link
             href="/products"
             className="bg-cta shadow-cta inline-flex min-h-12 items-center rounded-full px-5 text-sm font-extrabold text-white"
+            data-edit="copy:browse"
           >
             {copy.browse}
           </Link>
           <a
             href={`tel:${digitsOnly(settings.phone)}`}
             className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 text-sm font-extrabold"
+            data-edit="copy:call"
           >
             {copy.call}
           </a>
@@ -58,6 +61,7 @@ export default async function HomePage() {
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 text-sm font-extrabold"
+            data-edit="copy:whatsapp"
           >
             {copy.whatsapp}
           </a>
@@ -68,6 +72,7 @@ export default async function HomePage() {
               key={category.id}
               href={`/categories/${category.slug}`}
               className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-line bg-white/75 px-3.5 text-sm font-extrabold"
+              data-edit={`category:${category.id}`}
             >
               {pick(lang, category.name_en, category.name_pa)}
             </Link>
@@ -76,13 +81,14 @@ export default async function HomePage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-2xl font-extrabold tracking-tight">{copy.categories}</h2>
+        <h2 className="mb-3 text-2xl font-extrabold tracking-tight" data-edit="copy:categories">{copy.categories}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((category) => (
             <Link
               key={category.id}
               href={`/categories/${category.slug}`}
               className="bg-card shadow-card overflow-hidden rounded-[22px] border border-line"
+              data-edit={`category:${category.id}`}
             >
               <SiteImage
                 path={category.image_path}
@@ -102,24 +108,24 @@ export default async function HomePage() {
 
       <section>
         <div className="mb-3 flex items-end justify-between gap-3">
-          <h2 className="text-2xl font-extrabold tracking-tight">{copy.featured}</h2>
-          <Link href="/products" className="text-sm font-extrabold text-teal-deep">
+          <h2 className="text-2xl font-extrabold tracking-tight" data-edit="copy:featured">{copy.featured}</h2>
+          <Link href="/products" className="text-sm font-extrabold text-teal-deep" data-edit="copy:allProducts">
             {copy.allProducts}
           </Link>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((product) => (
-            <ProductCard key={product.id} product={product} lang={lang} />
+            <ProductCard key={product.id} product={product} lang={lang} copy={copy} />
           ))}
         </div>
       </section>
 
       {gallery.length ? (
         <section>
-          <h2 className="mb-3 text-2xl font-extrabold tracking-tight">{copy.gallery}</h2>
+          <h2 className="mb-3 text-2xl font-extrabold tracking-tight" data-edit="copy:gallery">{copy.gallery}</h2>
           <div className="grid gap-3 sm:grid-cols-2">
             {gallery.map((image) => (
-              <figure key={image.id} className="bg-card shadow-card overflow-hidden rounded-[22px] border border-line">
+              <figure key={image.id} className="bg-card shadow-card overflow-hidden rounded-[22px] border border-line" data-edit={`gallery:${image.id}`}>
                 <SiteImage
                   path={image.path}
                   alt={pick(lang, image.caption_en, image.caption_pa)}

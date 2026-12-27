@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ProductCard } from "@/components/ProductCard";
-import { getCategories, getProducts } from "@/lib/data";
-import { pick, t } from "@/lib/i18n";
+import { mergeCopy } from "@/lib/copy";
+import { getCategories, getProducts, getSettings } from "@/lib/data";
+import { pick } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { pageMetadata } from "@/lib/seo";
 
@@ -15,14 +16,14 @@ export const metadata: Metadata = pageMetadata({
 
 export default async function ProductsPage() {
   const lang = await getLang();
-  const copy = t(lang);
-  const [categories, products] = await Promise.all([getCategories(), getProducts()]);
+  const [settings, categories, products] = await Promise.all([getSettings(), getCategories(), getProducts()]);
+  const copy = mergeCopy(lang, settings);
 
   return (
     <div className="grid gap-6">
-      <h1 className="text-3xl font-extrabold tracking-tight">{copy.allProducts}</h1>
+      <h1 className="text-3xl font-extrabold tracking-tight" data-edit="copy:allProducts">{copy.allProducts}</h1>
       <nav className="flex max-w-full gap-2 overflow-x-auto pb-1">
-        <Link href="/products" className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-ink px-3.5 text-sm font-extrabold text-white">
+        <Link href="/products" className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-ink px-3.5 text-sm font-extrabold text-white" data-edit="copy:allProducts">
           {copy.allProducts}
         </Link>
         {categories.map((category) => (
@@ -30,6 +31,7 @@ export default async function ProductsPage() {
             key={category.id}
             href={`/categories/${category.slug}`}
             className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-line bg-white px-3.5 text-sm font-extrabold"
+            data-edit={`category:${category.id}`}
           >
             {pick(lang, category.name_en, category.name_pa)}
           </Link>
@@ -37,7 +39,7 @@ export default async function ProductsPage() {
       </nav>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} lang={lang} />
+          <ProductCard key={product.id} product={product} lang={lang} copy={copy} />
         ))}
       </div>
     </div>

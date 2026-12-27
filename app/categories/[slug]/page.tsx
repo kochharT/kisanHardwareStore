@@ -3,8 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { ProductCard } from "@/components/ProductCard";
-import { getCategories, getCategoryBySlug, getProducts } from "@/lib/data";
-import { pick, t } from "@/lib/i18n";
+import { mergeCopy } from "@/lib/copy";
+import { getCategories, getCategoryBySlug, getProducts, getSettings } from "@/lib/data";
+import { pick } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { breadcrumbJsonLd, categoryDescription, pageMetadata } from "@/lib/seo";
 
@@ -30,14 +31,15 @@ export default async function CategoryPage({
 }) {
   const { slug } = await params;
   const lang = await getLang();
-  const copy = t(lang);
   const category = await getCategoryBySlug(slug);
   if (!category) notFound();
 
-  const [categories, products] = await Promise.all([
+  const [settings, categories, products] = await Promise.all([
+    getSettings(),
     getCategories(),
     getProducts({ categoryId: category.id }),
   ]);
+  const copy = mergeCopy(lang, settings);
 
   return (
     <div className="grid gap-6">
@@ -48,7 +50,7 @@ export default async function CategoryPage({
           { name: category.name_en, path: `/categories/${category.slug}` },
         ])}
       />
-      <div>
+      <div data-edit={`category:${category.id}`}>
         <h1 className="text-3xl font-extrabold tracking-tight">
           {pick(lang, category.name_en, category.name_pa)}
         </h1>
@@ -57,7 +59,7 @@ export default async function CategoryPage({
         </p>
       </div>
       <nav className="flex max-w-full gap-2 overflow-x-auto pb-1">
-        <Link href="/products" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-line bg-white px-3.5 text-sm font-extrabold">
+        <Link href="/products" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-line bg-white px-3.5 text-sm font-extrabold" data-edit="copy:allProducts">
           {copy.allProducts}
         </Link>
         {categories.map((item) => (
@@ -67,6 +69,7 @@ export default async function CategoryPage({
             className={`inline-flex min-h-10 shrink-0 items-center rounded-full px-3.5 text-sm font-extrabold ${
               item.id === category.id ? "bg-ink text-white" : "border border-line bg-white"
             }`}
+            data-edit={`category:${item.id}`}
           >
             {pick(lang, item.name_en, item.name_pa)}
           </Link>
@@ -75,11 +78,11 @@ export default async function CategoryPage({
       {products.length ? (
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {products.map((product) => (
-            <ProductCard key={product.id} product={product} lang={lang} />
+            <ProductCard key={product.id} product={product} lang={lang} copy={copy} />
           ))}
         </div>
       ) : (
-        <p className="text-muted">{copy.noProducts}</p>
+        <p className="text-muted" data-edit="copy:noProducts">{copy.noProducts}</p>
       )}
     </div>
   );

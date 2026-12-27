@@ -97,8 +97,8 @@ export function t(lang: Lang): Copy {
   return lang === "pa" ? pa : en;
 }
 
-export function formatPrice(lang: Lang, price: number | null) {
-  if (price == null) return t(lang).askPrice;
+export function formatPrice(lang: Lang, price: number | null, askPrice = t(lang).askPrice) {
+  if (price == null) return askPrice;
   return new Intl.NumberFormat(lang === "pa" ? "pa-IN" : "en-IN", {
     style: "currency",
     currency: "INR",

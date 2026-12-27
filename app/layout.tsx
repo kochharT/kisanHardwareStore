@@ -3,6 +3,8 @@ import { Manrope, Noto_Sans_Gurmukhi } from "next/font/google";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { PreviewBridge } from "@/components/PreviewBridge";
+import { getProfile } from "@/lib/auth";
 import { getSettings } from "@/lib/data";
 import { getLang } from "@/lib/lang";
 import { STORE_DESCRIPTION, siteUrl, storeJsonLd } from "@/lib/seo";
@@ -64,11 +66,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const [settings, lang] = await Promise.all([getSettings(), getLang()]);
+  const [settings, lang, profile] = await Promise.all([getSettings(), getLang(), getProfile()]);
+  const canPreview = profile?.role === "admin";
 
   return (
     <html lang={lang === "pa" ? "pa" : "en"}>
       <body className={`${body.variable} ${gurmukhi.variable} antialiased`}>
+        {canPreview ? <PreviewBridge /> : null}
         <JsonLd data={storeJsonLd(settings)} />
         <Header settings={settings} lang={lang} />
         <main className="mx-auto min-h-[70vh] w-full max-w-[1100px] px-3.5 py-5 sm:px-4 sm:py-6">

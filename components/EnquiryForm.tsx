@@ -27,7 +27,7 @@ export function EnquiryForm({
   const waHref = `https://wa.me/${wa}${productName ? `?text=${encodeURIComponent(productName)}` : ""}`;
 
   return (
-    <form action={action} className="grid min-w-0 gap-3">
+    <form action={action} className="grid min-w-0 gap-3" data-edit="copy:enquiry">
       <input type="hidden" name="locale" value={locale} />
       {productId ? <input type="hidden" name="product_id" value={productId} /> : null}
       <label className="hidden">

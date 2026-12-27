@@ -7,12 +7,29 @@ async function db() {
   return createClient();
 }
 
+const SETTINGS_COLUMNS =
+  "id, store_name, address_en, address_pa, phone, whatsapp, hours_en, hours_pa, hero_kicker_en, hero_kicker_pa, hero_title_en, hero_title_pa, hero_text_en, hero_text_pa, about_en, about_pa, map_url";
+
 export async function getSettings(): Promise<SiteSettings> {
   if (!hasSupabaseEnv()) return demoSettings;
   const supabase = await db();
-  const { data, error } = await supabase.from("site_settings").select("*").eq("id", 1).maybeSingle();
-  if (error || !data) return demoSettings;
-  return data as SiteSettings;
+  const withCopy = await supabase
+    .from("site_settings")
+    .select(`${SETTINGS_COLUMNS}, copy_en, copy_pa`)
+    .eq("id", 1)
+    .maybeSingle();
+  if (!withCopy.error && withCopy.data) return withCopy.data as SiteSettings;
+
+  const fallback = await supabase.from("site_settings").select(SETTINGS_COLUMNS).eq("id", 1).maybeSingle();
+  if (fallback.error || !fallback.data) return demoSettings;
+  return fallback.data as SiteSettings;
+}
+
+export async function siteCopyColumnsReady() {
+  if (!hasSupabaseEnv()) return false;
+  const supabase = await db();
+  const { error } = await supabase.from("site_settings").select("copy_en").eq("id", 1).maybeSingle();
+  return !error;
 }
 
 export async function getCategories(includeHidden = false): Promise<Category[]> {

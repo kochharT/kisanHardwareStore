@@ -23,6 +23,8 @@ export type SiteSettings = {
   about_en: string;
   about_pa: string;
   map_url: string;
+  copy_en?: Record<string, string> | null;
+  copy_pa?: Record<string, string> | null;
 };
 
 export type Category = {

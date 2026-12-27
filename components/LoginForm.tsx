@@ -1,14 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { confirmAdmin } from "@/app/login/actions";
 
 export function LoginForm({ nextPath, configured }: { nextPath: string; configured: boolean }) {
   const router = useRouter();
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
+
+  useEffect(() => {
+    router.prefetch(nextPath);
+  }, [nextPath, router]);
 
   async function onSubmit(formData: FormData) {
     setError("");
@@ -16,24 +19,35 @@ export function LoginForm({ nextPath, configured }: { nextPath: string; configur
       setError("Supabase is not configured yet.");
       return;
     }
+
     setPending(true);
     try {
       const supabase = createClient();
       const email = String(formData.get("email") ?? "").trim();
       const password = String(formData.get("password") ?? "");
-      const { error: signError } = await supabase.auth.signInWithPassword({ email, password });
-      if (signError) {
+      const { data, error: signError } = await supabase.auth.signInWithPassword({ email, password });
+      if (signError || !data.user) {
         setError("Could not sign in. Check the email and password.");
+        setPending(false);
         return;
       }
-      const result = await confirmAdmin();
-      if (!result.ok) {
-        setError(result.error);
+
+      const { data: profile, error: profileError } = await supabase
+        .from("profiles")
+        .select("role")
+        .eq("id", data.user.id)
+        .maybeSingle();
+
+      if (profileError || profile?.role !== "admin") {
+        await supabase.auth.signOut();
+        setError("This account is not an admin.");
+        setPending(false);
         return;
       }
-      router.push(nextPath);
-      router.refresh();
-    } finally {
+
+      window.location.assign(nextPath);
+    } catch {
+      setError("Could not sign in. Check the email and password.");
       setPending(false);
     }
   }
@@ -42,18 +56,31 @@ export function LoginForm({ nextPath, configured }: { nextPath: string; configur
     <form action={onSubmit} className="grid gap-3">
       <label className="grid gap-1 text-sm font-bold">
         Email
-        <input name="email" type="email" required className="rounded-xl border border-line bg-white px-3 py-2 font-medium" />
+        <input
+          name="email"
+          type="email"
+          required
+          disabled={pending}
+          className="rounded-xl border border-line bg-white px-3 py-2 font-medium"
+        />
       </label>
       <label className="grid gap-1 text-sm font-bold">
         Password
-        <input name="password" type="password" required className="rounded-xl border border-line bg-white px-3 py-2 font-medium" />
+        <input
+          name="password"
+          type="password"
+          required
+          disabled={pending}
+          className="rounded-xl border border-line bg-white px-3 py-2 font-medium"
+        />
       </label>
       <button
         type="submit"
         disabled={pending}
-        className="bg-cta shadow-cta min-h-11 rounded-full px-5 text-sm font-extrabold text-white"
+        aria-busy={pending}
+        className="bg-cta shadow-cta min-h-11 rounded-full px-5 text-sm font-extrabold text-white disabled:opacity-80"
       >
-        Sign in
+        {pending ? "Signing in…" : "Sign in"}
       </button>
       {error ? <p className="text-sm font-bold text-peach-ink">{error}</p> : null}
     </form>

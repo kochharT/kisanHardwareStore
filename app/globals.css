@@ -129,6 +129,18 @@ textarea {
   background: color-mix(in srgb, var(--ice) 78%, transparent);
 }
 
+body.preview-editing [data-edit] {
+  cursor: pointer;
+  outline: 2px dashed transparent;
+  outline-offset: 3px;
+  transition: outline-color 120ms ease;
+}
+
+body.preview-editing [data-edit]:hover,
+body.preview-editing [data-edit]:focus-visible {
+  outline-color: var(--teal);
+}
+
 a,
 button,
 input,
@@ -136,6 +148,10 @@ select,
 textarea,
 label {
   touch-action: manipulation;
+}
+
+button:disabled {
+  cursor: wait;
 }
 
 @media (pointer: coarse) {

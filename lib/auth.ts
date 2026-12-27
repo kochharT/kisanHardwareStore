@@ -1,8 +1,9 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { hasSupabaseEnv } from "./supabase/env";
 import type { Profile } from "./types";
 
-export async function getProfile(): Promise<Profile | null> {
+export const getProfile = cache(async (): Promise<Profile | null> => {
   if (!hasSupabaseEnv()) return null;
   const { createClient } = await import("./supabase/server");
   const supabase = await createClient();
@@ -19,7 +20,7 @@ export async function getProfile(): Promise<Profile | null> {
 
   if (error || !data) return null;
   return data as Profile;
-}
+});
 
 export async function requireAdmin(nextPath = "/admin") {
   if (!hasSupabaseEnv()) return null;

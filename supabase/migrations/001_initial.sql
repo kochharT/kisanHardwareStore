@@ -81,6 +81,8 @@ create table public.site_settings (
   about_en text not null default '',
   about_pa text not null default '',
   map_url text not null default '',
+  copy_en jsonb not null default '{}'::jsonb,
+  copy_pa jsonb not null default '{}'::jsonb,
   updated_at timestamptz not null default now()
 );
 

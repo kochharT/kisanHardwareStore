@@ -5,7 +5,8 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteImage } from "@/components/SiteImage";
 import { getProductBySlug, getSettings } from "@/lib/data";
-import { formatPrice, pick, t } from "@/lib/i18n";
+import { mergeCopy } from "@/lib/copy";
+import { formatPrice, pick } from "@/lib/i18n";
 import { getLang } from "@/lib/lang";
 import { breadcrumbJsonLd, pageMetadata, productJsonLd } from "@/lib/seo";
 
@@ -31,9 +32,9 @@ export default async function ProductPage({
 }) {
   const { slug } = await params;
   const lang = await getLang();
-  const copy = t(lang);
   const [product, settings] = await Promise.all([getProductBySlug(slug), getSettings()]);
   if (!product) notFound();
+  const copy = mergeCopy(lang, settings);
 
   const name = pick(lang, product.name_en, product.name_pa);
 
@@ -48,7 +49,7 @@ export default async function ProductPage({
         ])}
       />
       <div className="grid gap-3">
-        <Link href="/products" className="text-sm font-extrabold text-teal-deep">
+        <Link href="/products" className="text-sm font-extrabold text-teal-deep" data-edit="copy:backToProducts">
           {copy.backToProducts}
         </Link>
         <div className="grid gap-3">
@@ -64,10 +65,10 @@ export default async function ProductPage({
           )}
         </div>
       </div>
-      <div className="bg-card shadow-card grid gap-4 rounded-[22px] border border-line p-5">
+      <div className="bg-card shadow-card grid gap-4 rounded-[22px] border border-line p-5" data-edit={`product:${product.id}`}>
         <h1 className="text-3xl font-extrabold tracking-tight">{name}</h1>
         <p className="text-muted">{pick(lang, product.description_en, product.description_pa)}</p>
-        <p className="text-xl font-extrabold text-teal-deep">{formatPrice(lang, product.price)}</p>
+        <p className="text-xl font-extrabold text-teal-deep" data-edit={product.price == null ? "copy:askPrice" : undefined}>{formatPrice(lang, product.price, copy.askPrice)}</p>
         <EnquiryForm
           copy={copy}
           locale={lang}
