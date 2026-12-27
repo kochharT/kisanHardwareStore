@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { PendingLink } from "@/components/PendingLink";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteImage } from "@/components/SiteImage";
 import { getProductBySlug, getSettings } from "@/lib/data";
@@ -49,9 +49,9 @@ export default async function ProductPage({
         ])}
       />
       <div className="grid gap-3">
-        <Link href="/products" className="text-sm font-extrabold text-teal-deep" data-edit="copy:backToProducts">
+        <PendingLink href="/products" spinner className="inline-flex items-center gap-1.5 text-sm font-extrabold text-teal-deep" data-edit="copy:backToProducts">
           {copy.backToProducts}
-        </Link>
+        </PendingLink>
         <div className="grid gap-3">
           {(product.images.length ? product.images : [{ id: "empty", path: "", alt_en: name, alt_pa: name }]).map(
             (image) => (

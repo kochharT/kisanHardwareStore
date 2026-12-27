@@ -1,4 +1,5 @@
 import { deleteCategory, saveCategory } from "@/app/admin/actions";
+import { SubmitButton } from "@/components/SubmitButton";
 import { Area, Check, Field } from "@/components/admin/Fields";
 import { SiteImage } from "@/components/SiteImage";
 import { getCategories } from "@/lib/data";
@@ -21,9 +22,9 @@ function CategoryForm({ category }: { category?: Category }) {
         <input name="image" type="file" accept="image/jpeg,image/png,image/webp" />
       </label>
       <Check label="Published" name="published" defaultChecked={category?.published ?? true} />
-      <button className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
+      <SubmitButton pendingLabel="Saving…" className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
         {category ? "Save category" : "Add category"}
-      </button>
+      </SubmitButton>
     </form>
   );
 }
@@ -46,7 +47,9 @@ export default async function AdminCategoriesPage() {
           <CategoryForm category={category} />
           <form action={deleteCategory}>
             <input type="hidden" name="id" value={category.id} />
-            <button className="text-sm font-extrabold text-peach-ink">Delete category</button>
+            <SubmitButton pendingLabel="Deleting…" className="text-sm font-extrabold text-peach-ink">
+              Delete category
+            </SubmitButton>
           </form>
         </section>
       ))}

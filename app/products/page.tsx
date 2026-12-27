@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PendingLink } from "@/components/PendingLink";
 import { ProductCard } from "@/components/ProductCard";
 import { mergeCopy } from "@/lib/copy";
 import { getCategories, getProducts, getSettings } from "@/lib/data";
@@ -23,18 +23,19 @@ export default async function ProductsPage() {
     <div className="grid gap-6">
       <h1 className="text-3xl font-extrabold tracking-tight" data-edit="copy:allProducts">{copy.allProducts}</h1>
       <nav className="flex max-w-full gap-2 overflow-x-auto pb-1">
-        <Link href="/products" className="inline-flex min-h-10 shrink-0 items-center rounded-full bg-ink px-3.5 text-sm font-extrabold text-white" data-edit="copy:allProducts">
+        <PendingLink href="/products" spinner className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full bg-ink px-3.5 text-sm font-extrabold text-white" data-edit="copy:allProducts">
           {copy.allProducts}
-        </Link>
+        </PendingLink>
         {categories.map((category) => (
-          <Link
+          <PendingLink
             key={category.id}
             href={`/categories/${category.slug}`}
-            className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-line bg-white px-3.5 text-sm font-extrabold"
+            spinner
+            className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-extrabold"
             data-edit={`category:${category.id}`}
           >
             {pick(lang, category.name_en, category.name_pa)}
-          </Link>
+          </PendingLink>
         ))}
       </nav>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

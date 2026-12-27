@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { PendingLink } from "@/components/PendingLink";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -10,9 +10,9 @@ export default function NotFound() {
   return (
     <div className="grid gap-3">
       <h1 className="text-3xl font-extrabold">Page not found</h1>
-      <Link href="/" className="font-bold text-teal-deep">
+      <PendingLink href="/" spinner className="inline-flex items-center gap-1.5 font-bold text-teal-deep">
         Home
-      </Link>
+      </PendingLink>
     </div>
   );
 }

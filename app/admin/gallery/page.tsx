@@ -1,4 +1,5 @@
 import { deleteGalleryImage, saveGalleryImage, updateGalleryImage } from "@/app/admin/actions";
+import { SubmitButton } from "@/components/SubmitButton";
 import { Check, Field } from "@/components/admin/Fields";
 import { SiteImage } from "@/components/SiteImage";
 import { getGallery } from "@/lib/data";
@@ -18,9 +19,9 @@ export default async function AdminGalleryPage() {
           <input name="image" type="file" accept="image/jpeg,image/png,image/webp" required />
         </label>
         <Check label="Published" name="published" defaultChecked />
-        <button className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
+        <SubmitButton pendingLabel="Uploading…" className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
           Upload
-        </button>
+        </SubmitButton>
       </form>
       <div className="grid gap-3 sm:grid-cols-2">
         {images.map((image) => (
@@ -31,10 +32,18 @@ export default async function AdminGalleryPage() {
             <Field label="Caption (Punjabi)" name="caption_pa" defaultValue={image.caption_pa} />
             <Field label="Sort order" name="sort_order" type="number" defaultValue={image.sort_order} />
             <Check label="Published" name="published" defaultChecked={image.published} />
-            <button className="w-fit text-sm font-extrabold text-teal-deep">Save</button>
-            <button formAction={deleteGalleryImage} name="id" value={image.id} className="w-fit text-sm font-extrabold text-peach-ink">
+            <SubmitButton pendingLabel="Saving…" className="w-fit text-sm font-extrabold text-teal-deep">
+              Save
+            </SubmitButton>
+            <SubmitButton
+              formAction={deleteGalleryImage}
+              name="id"
+              value={image.id}
+              pendingLabel="Deleting…"
+              className="w-fit text-sm font-extrabold text-peach-ink"
+            >
               Delete
-            </button>
+            </SubmitButton>
             <input type="hidden" name="path" value={image.path} />
           </form>
         ))}

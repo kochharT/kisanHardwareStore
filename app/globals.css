@@ -180,8 +180,87 @@ label {
   touch-action: manipulation;
 }
 
-button:disabled {
-  cursor: wait;
+button,
+a.rounded-full,
+a.bg-cta,
+.pressable {
+  cursor: pointer;
+  transition:
+    transform 80ms ease,
+    filter 80ms ease,
+    box-shadow 80ms ease,
+    opacity 80ms ease,
+    outline-color 80ms ease;
+}
+
+button:hover:not(:disabled),
+a.rounded-full:hover,
+a.bg-cta:hover,
+.pressable:hover {
+  filter: brightness(0.93);
+}
+
+button:active:not(:disabled),
+a.rounded-full:active,
+a.bg-cta:active,
+.pressable:active {
+  transform: translateY(2px) scale(0.96);
+  filter: brightness(0.84);
+  box-shadow: none;
+  outline: 3px solid color-mix(in srgb, var(--teal) 55%, white);
+  outline-offset: 2px;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--teal) 72%, white);
+  outline-offset: 2px;
+}
+
+button:disabled,
+button[aria-busy="true"],
+a:has([data-pending="true"]) {
+  cursor: progress;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.btn-spinner {
+  width: 0.95em;
+  height: 0.95em;
+  flex: none;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 999px;
+  animation: btn-spin 0.6s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  a.rounded-full,
+  a.bg-cta,
+  .pressable {
+    transition: none;
+  }
+
+  button:active:not(:disabled),
+  a.rounded-full:active,
+  a.bg-cta:active,
+  .pressable:active {
+    transform: none;
+  }
+
+  .btn-spinner {
+    animation: none;
+    border-right-color: currentColor;
+    opacity: 0.7;
+  }
 }
 
 @media (pointer: coarse) {

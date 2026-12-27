@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { BrandStrip } from "@/components/BrandStrip";
+import { PendingLink } from "@/components/PendingLink";
 import { ProductCard } from "@/components/ProductCard";
 import { SiteImage } from "@/components/SiteImage";
 import { getBrands, getCategories, getGallery, getProducts, getSettings } from "@/lib/data";
@@ -44,16 +44,17 @@ export default async function HomePage() {
           {pick(lang, settings.hero_text_en, settings.hero_text_pa)}
         </p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link
+          <PendingLink
             href="/products"
-            className="bg-cta shadow-cta inline-flex min-h-12 items-center rounded-full px-5 text-sm font-extrabold text-white"
+            spinner
+            className="bg-cta shadow-cta inline-flex min-h-12 items-center gap-2 rounded-full px-5 text-sm font-extrabold text-white"
             data-edit="copy:browse"
           >
             {copy.browse}
-          </Link>
+          </PendingLink>
           <a
             href={`tel:${digitsOnly(settings.phone)}`}
-            className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 text-sm font-extrabold"
+            className="pressable inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 text-sm font-extrabold"
             data-edit="copy:call"
           >
             {copy.call}
@@ -62,7 +63,7 @@ export default async function HomePage() {
             href={`https://wa.me/${digitsOnly(settings.whatsapp)}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 text-sm font-extrabold"
+            className="pressable inline-flex min-h-12 items-center rounded-full border border-line bg-white px-5 text-sm font-extrabold"
             data-edit="copy:whatsapp"
           >
             {copy.whatsapp}
@@ -70,14 +71,15 @@ export default async function HomePage() {
         </div>
         <nav className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-1" aria-label={copy.categories}>
           {categories.map((category) => (
-            <Link
+            <PendingLink
               key={category.id}
               href={`/categories/${category.slug}`}
-              className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-line bg-white/75 px-3.5 text-sm font-extrabold"
+              spinner
+              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white/75 px-3.5 text-sm font-extrabold"
               data-edit={`category:${category.id}`}
             >
               {pick(lang, category.name_en, category.name_pa)}
-            </Link>
+            </PendingLink>
           ))}
         </nav>
       </section>
@@ -88,7 +90,7 @@ export default async function HomePage() {
         <h2 className="mb-3 text-2xl font-extrabold tracking-tight" data-edit="copy:categories">{copy.categories}</h2>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {categories.map((category) => (
-            <Link
+            <PendingLink
               key={category.id}
               href={`/categories/${category.slug}`}
               className="bg-card shadow-card overflow-hidden rounded-[22px] border border-line"
@@ -105,7 +107,7 @@ export default async function HomePage() {
                   {pick(lang, category.description_en, category.description_pa)}
                 </p>
               </div>
-            </Link>
+            </PendingLink>
           ))}
         </div>
       </section>
@@ -113,9 +115,9 @@ export default async function HomePage() {
       <section>
         <div className="mb-3 flex items-end justify-between gap-3">
           <h2 className="text-2xl font-extrabold tracking-tight" data-edit="copy:featured">{copy.featured}</h2>
-          <Link href="/products" className="text-sm font-extrabold text-teal-deep" data-edit="copy:allProducts">
+          <PendingLink href="/products" spinner className="inline-flex items-center gap-1.5 text-sm font-extrabold text-teal-deep" data-edit="copy:allProducts">
             {copy.allProducts}
-          </Link>
+          </PendingLink>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((product) => (

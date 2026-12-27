@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { PendingLink } from "@/components/PendingLink";
 import { SiteImage } from "@/components/SiteImage";
 import type { Copy } from "@/lib/i18n";
 import { formatPrice, pick } from "@/lib/i18n";
@@ -10,7 +10,7 @@ export function ProductCard({ product, lang, copy }: { product: Product; lang: L
 
   return (
     <article className="bg-card shadow-card overflow-hidden rounded-[22px] border border-line" data-edit={`product:${product.id}`}>
-      <Link href={`/products/${product.slug}`} className="block">
+      <PendingLink href={`/products/${product.slug}`} className="block">
         <SiteImage
           path={image?.path}
           alt={pick(lang, image?.alt_en || name, image?.alt_pa || name)}
@@ -24,7 +24,7 @@ export function ProductCard({ product, lang, copy }: { product: Product; lang: L
           <p className="font-extrabold text-teal-deep" data-edit={product.price == null ? "copy:askPrice" : undefined}>{formatPrice(lang, product.price, copy.askPrice)}</p>
           <span className="text-sm font-extrabold text-teal-deep">{copy.enquire}</span>
         </div>
-      </Link>
+      </PendingLink>
     </article>
   );
 }

@@ -33,12 +33,12 @@ export default async function ContactPage() {
         </div>
         <div>
           <p className="text-xs font-extrabold uppercase tracking-wide text-muted" data-edit="copy:contact">{copy.phone}</p>
-          <a className="font-bold text-teal-deep" href={`tel:${digitsOnly(settings.phone)}`}>
+          <a className="pressable font-bold text-teal-deep" href={`tel:${digitsOnly(settings.phone)}`}>
             {settings.phone}
           </a>
         </div>
         {mapUrl ? (
-          <a href={mapUrl} className="font-bold text-teal-deep underline underline-offset-2" rel="noreferrer" target="_blank">
+          <a href={mapUrl} className="pressable font-bold text-teal-deep underline underline-offset-2" rel="noreferrer" target="_blank">
             <span data-edit="copy:openMap">{copy.openMap}</span>
           </a>
         ) : null}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { signOut } from "@/app/login/actions";
+import { PendingLink } from "@/components/PendingLink";
+import { SubmitButton } from "@/components/SubmitButton";
 import { requireAdmin } from "@/lib/auth";
 import { hasSupabaseEnv } from "@/lib/supabase/env";
 
@@ -41,20 +42,24 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-extrabold tracking-tight">Admin</h1>
         <form action={signOut}>
-          <button className="rounded-full border border-line bg-white px-4 py-2 text-sm font-extrabold">
+          <SubmitButton
+            pendingLabel="Signing out…"
+            className="rounded-full border border-line bg-white px-4 py-2 text-sm font-extrabold"
+          >
             Sign out
-          </button>
+          </SubmitButton>
         </form>
       </div>
       <nav className="flex flex-wrap gap-2">
         {links.map((link) => (
-          <Link
+          <PendingLink
             key={link.href}
             href={link.href}
-            className="rounded-full border border-line bg-white px-3 py-1.5 text-sm font-bold text-muted hover:text-teal-deep"
+            spinner
+            className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1.5 text-sm font-bold text-muted hover:text-teal-deep"
           >
             {link.label}
-          </Link>
+          </PendingLink>
         ))}
       </nav>
       {children}

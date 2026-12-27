@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
+import { PendingLink } from "@/components/PendingLink";
 import { ProductCard } from "@/components/ProductCard";
 import { mergeCopy } from "@/lib/copy";
 import { getCategories, getCategoryBySlug, getProducts, getSettings } from "@/lib/data";
@@ -59,20 +59,21 @@ export default async function CategoryPage({
         </p>
       </div>
       <nav className="flex max-w-full gap-2 overflow-x-auto pb-1">
-        <Link href="/products" className="inline-flex min-h-10 shrink-0 items-center rounded-full border border-line bg-white px-3.5 text-sm font-extrabold" data-edit="copy:allProducts">
+        <PendingLink href="/products" spinner className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full border border-line bg-white px-3.5 text-sm font-extrabold" data-edit="copy:allProducts">
           {copy.allProducts}
-        </Link>
+        </PendingLink>
         {categories.map((item) => (
-          <Link
+          <PendingLink
             key={item.id}
             href={`/categories/${item.slug}`}
-            className={`inline-flex min-h-10 shrink-0 items-center rounded-full px-3.5 text-sm font-extrabold ${
+            spinner
+            className={`inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-full px-3.5 text-sm font-extrabold ${
               item.id === category.id ? "bg-ink text-white" : "border border-line bg-white"
             }`}
             data-edit={`category:${item.id}`}
           >
             {pick(lang, item.name_en, item.name_pa)}
-          </Link>
+          </PendingLink>
         ))}
       </nav>
       {products.length ? (

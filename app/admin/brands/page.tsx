@@ -1,4 +1,5 @@
 import { deleteBrand, saveBrand } from "@/app/admin/actions";
+import { SubmitButton } from "@/components/SubmitButton";
 import { Check, Field } from "@/components/admin/Fields";
 import { SiteImage } from "@/components/SiteImage";
 import { brandsTableReady, getBrands } from "@/lib/data";
@@ -23,9 +24,9 @@ function BrandForm({ brand }: { brand?: Brand }) {
         <input name="image" type="file" accept="image/jpeg,image/png,image/webp" />
       </label>
       <Check label="Published" name="published" defaultChecked={brand?.published ?? true} />
-      <button className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
+      <SubmitButton pendingLabel="Saving…" className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
         {brand ? "Save brand" : "Add brand"}
-      </button>
+      </SubmitButton>
     </form>
   );
 }
@@ -56,7 +57,9 @@ export default async function AdminBrandsPage() {
           <BrandForm brand={brand} />
           <form action={deleteBrand}>
             <input type="hidden" name="id" value={brand.id} />
-            <button className="text-sm font-extrabold text-peach-ink">Delete {brand.name_en}</button>
+            <SubmitButton pendingLabel="Deleting…" className="text-sm font-extrabold text-peach-ink">
+              Delete {brand.name_en}
+            </SubmitButton>
           </form>
         </section>
       ))}

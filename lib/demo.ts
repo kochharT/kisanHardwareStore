@@ -10,8 +10,8 @@ export const demoSettings: SiteSettings = {
   hours_pa: "ਸਵੇਰੇ 9 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 7 ਵਜੇ ਤੱਕ, ਹਫ਼ਤੇ ਦੇ ਸੱਤੇ ਦਿਨ",
   hero_kicker_en: "Badhni Kalan · Moga",
   hero_kicker_pa: "ਬਧਨੀ ਕਲਾਂ · ਮੋਗਾ",
-  hero_title_en: "Tools and fittings for the home and the farm.",
-  hero_title_pa: "ਘਰ ਅਤੇ ਖੇਤ ਲਈ ਸੰਦ ਅਤੇ ਫਿਟਿੰਗਾਂ।",
+  hero_title_en: "Electrical and Sanitary fittings for the home and the farm.",
+  hero_title_pa: "ਘਰ ਅਤੇ ਖੇਤ ਲਈ ਬਿਜਲੀ ਅਤੇ ਸੈਨੀਟਰੀ ਫਿਟਿੰਗਾਂ।",
   hero_text_en:
     "Agricultural supplies, sanitaryware, electrical goods, and everyday hardware. Visit the shop, call, or send an enquiry.",
   hero_text_pa:

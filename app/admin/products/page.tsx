@@ -1,5 +1,6 @@
-import Link from "next/link";
 import { saveProduct } from "@/app/admin/actions";
+import { PendingLink } from "@/components/PendingLink";
+import { SubmitButton } from "@/components/SubmitButton";
 import { Area, Check, Field } from "@/components/admin/Fields";
 import { getCategories, getProducts } from "@/lib/data";
 
@@ -39,21 +40,21 @@ export default async function AdminProductsPage() {
           </label>
           <Check label="Featured" name="featured" />
           <Check label="Published" name="published" defaultChecked />
-          <button className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
+          <SubmitButton pendingLabel="Saving…" className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
             Add product
-          </button>
+          </SubmitButton>
         </form>
       </section>
       <ul className="grid gap-2">
         {products.map((product) => (
           <li key={product.id}>
-            <Link
+            <PendingLink
               href={`/admin/products/${product.id}`}
               className="bg-card flex items-center justify-between rounded-2xl border border-line px-4 py-3 font-bold"
             >
               <span className="min-w-0 break-words">{product.name_en}</span>
               <span className="text-sm text-muted">{product.published ? "Published" : "Hidden"}</span>
-            </Link>
+            </PendingLink>
           </li>
         ))}
       </ul>

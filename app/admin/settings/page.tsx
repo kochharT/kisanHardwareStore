@@ -1,4 +1,5 @@
 import { saveCopy, saveSettings } from "@/app/admin/actions";
+import { SubmitButton } from "@/components/SubmitButton";
 import { Area, Field } from "@/components/admin/Fields";
 import { COPY_LABELS, EDITABLE_COPY_KEYS, mergeCopy } from "@/lib/copy";
 import { getSettings, siteCopyColumnsReady } from "@/lib/data";
@@ -27,9 +28,9 @@ export default async function AdminSettingsPage() {
       <Area label="Hero text (Punjabi)" name="hero_text_pa" defaultValue={settings.hero_text_pa} />
       <Area label="About (English)" name="about_en" defaultValue={settings.about_en} />
       <Area label="About (Punjabi)" name="about_pa" defaultValue={settings.about_pa} />
-      <button className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
+      <SubmitButton pendingLabel="Saving…" className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
         Save settings
-      </button>
+      </SubmitButton>
     </form>
     <form action={saveCopy} className="grid gap-3 rounded-[18px] border border-line bg-white p-4">
       <h2 className="text-xl font-extrabold">Site labels</h2>
@@ -47,9 +48,9 @@ export default async function AdminSettingsPage() {
           <Field label={`${COPY_LABELS[key]} (Punjabi)`} name={`pa.${key}`} defaultValue={punjabi[key]} />
         </div>
       ))}
-      <button className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
+      <SubmitButton pendingLabel="Saving…" className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
         Save labels
-      </button>
+      </SubmitButton>
     </form>
     </div>
   );

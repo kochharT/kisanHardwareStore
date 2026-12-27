@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { deleteProduct, deleteProductImage, saveProduct } from "@/app/admin/actions";
+import { SubmitButton } from "@/components/SubmitButton";
 import { Area, Check, Field } from "@/components/admin/Fields";
 import { SiteImage } from "@/components/SiteImage";
 import { getCategories, getProductById } from "@/lib/data";
@@ -46,9 +47,9 @@ export default async function AdminProductEditPage({
         </label>
         <Check label="Featured" name="featured" defaultChecked={product.featured} />
         <Check label="Published" name="published" defaultChecked={product.published} />
-        <button className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
+        <SubmitButton pendingLabel="Saving…" className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white">
           Save product
-        </button>
+        </SubmitButton>
       </form>
       <div className="grid gap-3 sm:grid-cols-3">
         {product.images.map((image) => (
@@ -57,14 +58,18 @@ export default async function AdminProductEditPage({
             <form action={deleteProductImage} className="mt-2">
               <input type="hidden" name="id" value={image.id} />
               <input type="hidden" name="path" value={image.path} />
-              <button className="text-sm font-extrabold text-peach-ink">Remove image</button>
+              <SubmitButton pendingLabel="Removing…" className="text-sm font-extrabold text-peach-ink">
+                Remove image
+              </SubmitButton>
             </form>
           </div>
         ))}
       </div>
       <form action={deleteProduct}>
         <input type="hidden" name="id" value={product.id} />
-        <button className="text-sm font-extrabold text-peach-ink">Delete product</button>
+        <SubmitButton pendingLabel="Deleting…" className="text-sm font-extrabold text-peach-ink">
+          Delete product
+        </SubmitButton>
       </form>
     </div>
   );

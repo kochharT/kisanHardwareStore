@@ -1,4 +1,5 @@
 import { deleteEnquiry, markEnquiryRead } from "@/app/admin/actions";
+import { SubmitButton } from "@/components/SubmitButton";
 import { getEnquiries } from "@/lib/data";
 
 export default async function AdminEnquiriesPage() {
@@ -23,12 +24,16 @@ export default async function AdminEnquiriesPage() {
             {!enquiry.read_at ? (
               <form action={markEnquiryRead}>
                 <input type="hidden" name="id" value={enquiry.id} />
-                <button className="text-sm font-extrabold text-teal-deep">Mark read</button>
+                <SubmitButton pendingLabel="Saving…" className="text-sm font-extrabold text-teal-deep">
+                  Mark read
+                </SubmitButton>
               </form>
             ) : null}
             <form action={deleteEnquiry}>
               <input type="hidden" name="id" value={enquiry.id} />
-              <button className="text-sm font-extrabold text-peach-ink">Delete</button>
+              <SubmitButton pendingLabel="Deleting…" className="text-sm font-extrabold text-peach-ink">
+                Delete
+              </SubmitButton>
             </form>
           </div>
         </li>

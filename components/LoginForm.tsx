@@ -80,8 +80,9 @@ export function LoginForm({ nextPath, configured }: { nextPath: string; configur
         type="submit"
         disabled={pending}
         aria-busy={pending}
-        className="bg-cta shadow-cta min-h-11 rounded-full px-5 text-sm font-extrabold text-white disabled:opacity-80"
+        className="bg-cta shadow-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold text-white disabled:opacity-80"
       >
+        {pending ? <span className="btn-spinner" aria-hidden="true" /> : null}
         {pending ? "Signing in…" : "Sign in"}
       </button>
       {error ? <p className="text-sm font-bold text-peach-ink">{error}</p> : null}

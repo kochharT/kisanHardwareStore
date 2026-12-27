@@ -61,15 +61,17 @@ export function EnquiryForm({
         <button
           type="submit"
           disabled={pending}
-          className="bg-cta shadow-cta min-h-11 rounded-full px-5 text-sm font-extrabold text-white"
+          aria-busy={pending}
+          className="bg-cta shadow-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold text-white"
         >
-          {copy.sendEnquiry}
+          {pending ? <span className="btn-spinner" aria-hidden="true" /> : null}
+          {pending ? copy.sendingEnquiry : copy.sendEnquiry}
         </button>
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 text-sm font-extrabold"
+          className="pressable inline-flex min-h-11 items-center rounded-full border border-line bg-white px-5 text-sm font-extrabold"
         >
           {copy.whatsapp}
         </a>

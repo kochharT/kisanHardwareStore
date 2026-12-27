@@ -38,6 +38,7 @@ const COPY_GROUPS: Record<string, EditableCopyKey[]> = {
     "yourMessage",
     "relatedProduct",
     "sendEnquiry",
+    "sendingEnquiry",
     "enquirySent",
     "enquiryError",
     "whatsapp",
@@ -110,6 +111,7 @@ export function VisualEditor({
   const [frameKey, setFrameKey] = useState(0);
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
+  const [opening, setOpening] = useState<string | null>(null);
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
@@ -140,9 +142,11 @@ export function VisualEditor({
   );
 
   function openPath(next: string) {
-    setPath(next);
     setSection(null);
     setMessage("");
+    if (next === path) return;
+    setOpening(next);
+    setPath(next);
   }
 
   async function onSave(formData: FormData) {
@@ -187,12 +191,14 @@ export function VisualEditor({
             <button
               key={page.href}
               type="button"
+              aria-busy={opening === page.href}
               onClick={() => openPath(page.href)}
-              className={`rounded-full px-3 py-1.5 text-sm font-bold ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold ${
                 path === page.href ? "bg-ink text-white" : "border border-line bg-white text-muted"
               }`}
             >
-              {page.label}
+              {opening === page.href ? <span className="btn-spinner" aria-hidden="true" /> : null}
+              {opening === page.href ? "Opening…" : page.label}
             </button>
           ))}
           <button
@@ -211,10 +217,12 @@ export function VisualEditor({
             <button
               key={item.id}
               type="button"
+              aria-busy={opening === `/categories/${item.slug}`}
               onClick={() => openPath(`/categories/${item.slug}`)}
-              className="rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-muted"
+              className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-muted"
             >
-              {item.name_en}
+              {opening === `/categories/${item.slug}` ? <span className="btn-spinner" aria-hidden="true" /> : null}
+              {opening === `/categories/${item.slug}` ? "Opening…" : item.name_en}
             </button>
           ))}
         </div>
@@ -226,6 +234,7 @@ export function VisualEditor({
             onChange={(event) => {
               if (event.target.value) openPath(event.target.value);
             }}
+            aria-busy={Boolean(opening?.startsWith("/products/"))}
           >
             <option value="">Choose a product page</option>
             {products.map((item) => (
@@ -241,6 +250,7 @@ export function VisualEditor({
             ref={iframeRef}
             title="Site preview"
             src={previewSrc(path)}
+            onLoad={() => setOpening(null)}
             className="h-[75vh] w-full bg-ice"
           />
         </div>
@@ -321,7 +331,7 @@ export function VisualEditor({
                   <input name="published" type="checkbox" defaultChecked={category.published} />
                   Published
                 </label>
-                <a href="/admin/categories" className="text-sm font-extrabold text-teal-deep">
+                <a href="/admin/categories" className="pressable text-sm font-extrabold text-teal-deep">
                   Manage category images
                 </a>
               </>
@@ -341,7 +351,7 @@ export function VisualEditor({
                   <input name="published" type="checkbox" defaultChecked={product.published} />
                   Published
                 </label>
-                <a href={`/admin/products/${product.id}`} className="text-sm font-extrabold text-teal-deep">
+                <a href={`/admin/products/${product.id}`} className="pressable text-sm font-extrabold text-teal-deep">
                   Manage product images
                 </a>
               </>
@@ -360,7 +370,7 @@ export function VisualEditor({
                   <input name="published" type="checkbox" defaultChecked={brand.published} />
                   Published
                 </label>
-                <a href="/admin/brands" className="text-sm font-extrabold text-teal-deep">
+                <a href="/admin/brands" className="pressable text-sm font-extrabold text-teal-deep">
                   Manage all brands
                 </a>
               </>
@@ -373,15 +383,17 @@ export function VisualEditor({
                   <input name="published" type="checkbox" defaultChecked={image.published} />
                   Published
                 </label>
-                <a href="/admin/gallery" className="text-sm font-extrabold text-teal-deep">
+                <a href="/admin/gallery" className="pressable text-sm font-extrabold text-teal-deep">
                   Manage gallery images
                 </a>
               </>
             ) : null}
             <button
               disabled={saving}
-              className="bg-cta min-h-11 w-fit rounded-full px-5 text-sm font-extrabold text-white"
+              aria-busy={saving}
+              className="bg-cta inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full px-5 text-sm font-extrabold text-white"
             >
+              {saving ? <span className="btn-spinner" aria-hidden="true" /> : null}
               {saving ? "Saving…" : "Save"}
             </button>
             {message ? <p className="text-sm font-bold text-teal-deep">{message}</p> : null}
