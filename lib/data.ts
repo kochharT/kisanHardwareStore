@@ -1,4 +1,5 @@
 import { demoBrands, demoCategories, demoGallery, demoProducts, demoSettings } from "./demo";
+import { resolveMapUrl } from "./maps";
 import { hasSupabaseEnv } from "./supabase/env";
 import type { Brand, Category, Enquiry, GalleryImage, Product, ProductImage, SiteSettings } from "./types";
 
@@ -18,11 +19,15 @@ export async function getSettings(): Promise<SiteSettings> {
     .select(`${SETTINGS_COLUMNS}, copy_en, copy_pa`)
     .eq("id", 1)
     .maybeSingle();
-  if (!withCopy.error && withCopy.data) return withCopy.data as SiteSettings;
+  if (!withCopy.error && withCopy.data) {
+    const settings = withCopy.data as SiteSettings;
+    return { ...settings, map_url: resolveMapUrl(settings.map_url) };
+  }
 
   const fallback = await supabase.from("site_settings").select(SETTINGS_COLUMNS).eq("id", 1).maybeSingle();
   if (fallback.error || !fallback.data) return demoSettings;
-  return fallback.data as SiteSettings;
+  const settings = fallback.data as SiteSettings;
+  return { ...settings, map_url: resolveMapUrl(settings.map_url) };
 }
 
 export async function siteCopyColumnsReady() {

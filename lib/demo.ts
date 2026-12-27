@@ -1,3 +1,4 @@
+import { SHOP_MAP_URL } from "./maps";
 import type { Brand, Category, GalleryImage, Product, SiteSettings } from "./types";
 
 export const demoSettings: SiteSettings = {
@@ -20,8 +21,7 @@ export const demoSettings: SiteSettings = {
     "Kisan Hardware Store is on Main road, Badhni Kalan. We keep agricultural tools and fittings, sanitaryware, electrical supplies, and general hardware for homes, farms, and local work. Tell us what you need and we will help you find the right item.",
   about_pa:
     "ਕਿਸਾਨ ਹਾਰਡਵੇਅਰ ਸਟੋਰ ਮੁੱਖ ਸੜਕ, ਬਧਨੀ ਕਲਾਂ ਵਿੱਚ ਹੈ। ਅਸੀਂ ਘਰਾਂ, ਖੇਤਾਂ ਅਤੇ ਸਥਾਨਕ ਕੰਮ ਲਈ ਖੇਤੀਬਾੜੀ ਦੇ ਸੰਦ ਤੇ ਫਿਟਿੰਗਾਂ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਆਮ ਹਾਰਡਵੇਅਰ ਰੱਖਦੇ ਹਾਂ। ਦੱਸੋ ਤੁਹਾਨੂੰ ਕੀ ਚਾਹੀਦਾ ਹੈ, ਅਸੀਂ ਸਹੀ ਚੀਜ਼ ਲੱਭਣ ਵਿੱਚ ਮਦਦ ਕਰਾਂਗੇ।",
-  map_url:
-    "https://www.google.com/maps/search/?api=1&query=Kisan+Hardware+Store+Main+road+Badhni+Kalan+Moga+Punjab+142037",
+  map_url: SHOP_MAP_URL,
 };
 
 export const demoCategories: Category[] = [

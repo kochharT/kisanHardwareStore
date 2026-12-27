@@ -25,7 +25,13 @@ export default async function ContactPage() {
         <h1 className="text-3xl font-extrabold tracking-tight" data-edit="copy:contact">{copy.contact}</h1>
         <div>
           <p className="text-xs font-extrabold uppercase tracking-wide text-muted" data-edit="copy:contact">{copy.address}</p>
-          <p>{pick(lang, settings.address_en, settings.address_pa)}</p>
+          {mapUrl ? (
+            <a href={mapUrl} className="pressable font-medium text-ink underline decoration-line underline-offset-2" rel="noreferrer" target="_blank">
+              {pick(lang, settings.address_en, settings.address_pa)}
+            </a>
+          ) : (
+            <p>{pick(lang, settings.address_en, settings.address_pa)}</p>
+          )}
         </div>
         <div>
           <p className="text-xs font-extrabold uppercase tracking-wide text-muted" data-edit="copy:contact">{copy.hours}</p>

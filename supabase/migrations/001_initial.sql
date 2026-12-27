@@ -246,13 +246,13 @@ insert into public.site_settings (
   'ਸਵੇਰੇ 9 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 7 ਵਜੇ ਤੱਕ, ਹਫ਼ਤੇ ਦੇ ਸੱਤੇ ਦਿਨ',
   'Badhni Kalan · Moga',
   'ਬਧਨੀ ਕਲਾਂ · ਮੋਗਾ',
-  'Tools and fittings for the home and the farm.',
-  'ਘਰ ਅਤੇ ਖੇਤ ਲਈ ਸੰਦ ਅਤੇ ਫਿਟਿੰਗਾਂ।',
+  'Electrical and Sanitary fittings for the home and the farm.',
+  'ਘਰ ਅਤੇ ਖੇਤ ਲਈ ਬਿਜਲੀ ਅਤੇ ਸੈਨੀਟਰੀ ਫਿਟਿੰਗਾਂ।',
   'Agricultural supplies, sanitaryware, electrical goods, and everyday hardware. Visit the shop, call, or send an enquiry.',
   'ਖੇਤੀਬਾੜੀ ਦਾ ਸਮਾਨ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਰੋਜ਼ਾਨਾ ਹਾਰਡਵੇਅਰ। ਦੁਕਾਨ ਆਓ, ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਪੁੱਛਗਿੱਛ ਭੇਜੋ।',
   'Kisan Hardware Store is on Main road, Badhni Kalan. We keep agricultural tools and fittings, sanitaryware, electrical supplies, and general hardware for homes, farms, and local work.',
   'ਕਿਸਾਨ ਹਾਰਡਵੇਅਰ ਸਟੋਰ ਮੁੱਖ ਸੜਕ, ਬਧਨੀ ਕਲਾਂ ਵਿੱਚ ਹੈ। ਅਸੀਂ ਘਰਾਂ, ਖੇਤਾਂ ਅਤੇ ਸਥਾਨਕ ਕੰਮ ਲਈ ਖੇਤੀਬਾੜੀ ਦੇ ਸੰਦ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਆਮ ਹਾਰਡਵੇਅਰ ਰੱਖਦੇ ਹਾਂ।',
-  'https://www.google.com/maps/search/?api=1&query=Kisan+Hardware+Store+Main+road+Badhni+Kalan+Moga+Punjab+142037'
+  'https://www.google.com/maps/place/Kisan+Hardware+Store/@30.6796698,75.2939218,17z/data=!3m1!4b1!4m6!3m5!1s0x3910a3cd30f5b401:0xa2d6efd096ef2879!8m2!3d30.6796698!4d75.2939218!16s%2Fg%2F11gc16tjzb'
 );
 
 insert into public.categories (id, slug, name_en, name_pa, description_en, description_pa, sort_order, image_path) values
