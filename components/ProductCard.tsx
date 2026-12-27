@@ -11,11 +11,13 @@ export function ProductCard({ product, lang, copy }: { product: Product; lang: L
   return (
     <article className="bg-card shadow-card overflow-hidden rounded-[22px] border border-line" data-edit={`product:${product.id}`}>
       <PendingLink href={`/products/${product.slug}`} className="block">
-        <SiteImage
-          path={image?.path}
-          alt={pick(lang, image?.alt_en || name, image?.alt_pa || name)}
-          className="h-40 w-full object-cover"
-        />
+        <div className="flex h-48 items-center justify-center overflow-hidden bg-white p-3">
+          <SiteImage
+            path={image?.path}
+            alt={pick(lang, image?.alt_en || name, image?.alt_pa || name)}
+            className="h-full w-full object-contain"
+          />
+        </div>
         <div className="grid gap-1.5 p-4">
           <h3 className="text-lg font-extrabold tracking-tight">{name}</h3>
           <p className="line-clamp-2 text-sm text-muted">

@@ -55,12 +55,16 @@ export default async function ProductPage({
         <div className="grid gap-3">
           {(product.images.length ? product.images : [{ id: "empty", path: "", alt_en: name, alt_pa: name }]).map(
             (image) => (
-              <SiteImage
+              <div
                 key={image.id}
-                path={image.path}
-                alt={pick(lang, image.alt_en || name, image.alt_pa || name)}
-                className="h-64 w-full rounded-[22px] border border-line object-cover"
-              />
+                className="flex h-80 items-center justify-center overflow-hidden rounded-[22px] border border-line bg-white p-3"
+              >
+                <SiteImage
+                  path={image.path}
+                  alt={pick(lang, image.alt_en || name, image.alt_pa || name)}
+                  className="h-full w-full object-contain"
+                />
+              </div>
             ),
           )}
         </div>

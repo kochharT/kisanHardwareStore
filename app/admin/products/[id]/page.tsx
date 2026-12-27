@@ -54,7 +54,9 @@ export default async function AdminProductEditPage({
       <div className="grid gap-3 sm:grid-cols-3">
         {product.images.map((image) => (
           <div key={image.id} className="rounded-2xl border border-line bg-white p-3">
-            <SiteImage path={image.path} alt={image.alt_en} className="h-28 w-full rounded-xl object-cover" />
+            <div className="flex h-28 items-center justify-center overflow-hidden rounded-xl bg-white p-2">
+              <SiteImage path={image.path} alt={image.alt_en} className="h-full w-full object-contain" />
+            </div>
             <form action={deleteProductImage} className="mt-2">
               <input type="hidden" name="id" value={image.id} />
               <input type="hidden" name="path" value={image.path} />
