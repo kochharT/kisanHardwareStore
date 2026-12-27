@@ -1,7 +1,7 @@
 import { demoBrands, demoCategories, demoGallery, demoProducts, demoSettings } from "./demo";
 import { resolveMapUrl } from "./maps";
 import { hasSupabaseEnv } from "./supabase/env";
-import type { Brand, Category, Enquiry, GalleryImage, Product, ProductImage, SiteSettings } from "./types";
+import type { Brand, Category, GalleryImage, Product, ProductImage, SiteSettings } from "./types";
 
 async function db() {
   const { createClient } = await import("./supabase/server");
@@ -10,6 +10,24 @@ async function db() {
 
 const SETTINGS_COLUMNS =
   "id, store_name, address_en, address_pa, phone, whatsapp, hours_en, hours_pa, hero_kicker_en, hero_kicker_pa, hero_title_en, hero_title_pa, hero_text_en, hero_text_pa, about_en, about_pa, map_url";
+
+const OLD_HERO_TEXT_EN =
+  "Agricultural supplies, sanitaryware, electrical goods, and everyday hardware. Visit the shop, call, or send an enquiry.";
+const OLD_HERO_TEXT_PA =
+  "ਖੇਤੀਬਾੜੀ ਦਾ ਸਮਾਨ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਰੋਜ਼ਾਨਾ ਹਾਰਡਵੇਅਰ। ਦੁਕਾਨ ਆਓ, ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਪੁੱਛਗਿੱਛ ਭੇਜੋ।";
+const OLD_HOURS_EN = "9:00 AM to 7:00 PM, all 7 days";
+const OLD_HOURS_PA = "ਸਵੇਰੇ 9 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 7 ਵਜੇ ਤੱਕ, ਹਫ਼ਤੇ ਦੇ ਸੱਤੇ ਦਿਨ";
+
+function withPublicSettings(settings: SiteSettings): SiteSettings {
+  return {
+    ...settings,
+    map_url: resolveMapUrl(settings.map_url),
+    hero_text_en: settings.hero_text_en === OLD_HERO_TEXT_EN ? demoSettings.hero_text_en : settings.hero_text_en,
+    hero_text_pa: settings.hero_text_pa === OLD_HERO_TEXT_PA ? demoSettings.hero_text_pa : settings.hero_text_pa,
+    hours_en: settings.hours_en === OLD_HOURS_EN ? demoSettings.hours_en : settings.hours_en,
+    hours_pa: settings.hours_pa === OLD_HOURS_PA ? demoSettings.hours_pa : settings.hours_pa,
+  };
+}
 
 export async function getSettings(): Promise<SiteSettings> {
   if (!hasSupabaseEnv()) return demoSettings;
@@ -20,14 +38,12 @@ export async function getSettings(): Promise<SiteSettings> {
     .eq("id", 1)
     .maybeSingle();
   if (!withCopy.error && withCopy.data) {
-    const settings = withCopy.data as SiteSettings;
-    return { ...settings, map_url: resolveMapUrl(settings.map_url) };
+    return withPublicSettings(withCopy.data as SiteSettings);
   }
 
   const fallback = await supabase.from("site_settings").select(SETTINGS_COLUMNS).eq("id", 1).maybeSingle();
   if (fallback.error || !fallback.data) return demoSettings;
-  const settings = fallback.data as SiteSettings;
-  return { ...settings, map_url: resolveMapUrl(settings.map_url) };
+  return withPublicSettings(fallback.data as SiteSettings);
 }
 
 export async function siteCopyColumnsReady() {
@@ -139,15 +155,4 @@ export async function getGallery(includeHidden = false): Promise<GalleryImage[]>
   const { data, error } = await query;
   if (error || !data) return includeHidden ? [] : demoGallery;
   return data as GalleryImage[];
-}
-
-export async function getEnquiries(): Promise<Enquiry[]> {
-  if (!hasSupabaseEnv()) return [];
-  const supabase = await db();
-  const { data, error } = await supabase
-    .from("enquiries")
-    .select("*")
-    .order("created_at", { ascending: false });
-  if (error || !data) return [];
-  return data as Enquiry[];
 }

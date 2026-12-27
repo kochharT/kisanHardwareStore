@@ -145,25 +145,12 @@ create table public.brands (
   created_at timestamptz not null default now()
 );
 
-create table public.enquiries (
-  id uuid primary key default gen_random_uuid(),
-  name text not null check (char_length(name) between 2 and 80),
-  phone text not null check (char_length(phone) between 8 and 20),
-  email text check (email is null or char_length(email) <= 120),
-  message text not null check (char_length(message) between 4 and 2000),
-  product_id uuid references public.products (id) on delete set null,
-  locale text not null default 'en' check (locale in ('en', 'pa')),
-  created_at timestamptz not null default now(),
-  read_at timestamptz
-);
-
 alter table public.site_settings enable row level security;
 alter table public.categories enable row level security;
 alter table public.products enable row level security;
 alter table public.product_images enable row level security;
 alter table public.gallery_images enable row level security;
 alter table public.brands enable row level security;
-alter table public.enquiries enable row level security;
 
 create policy "settings_public_read" on public.site_settings for select using (true);
 create policy "settings_admin_write" on public.site_settings for all to authenticated
@@ -200,16 +187,6 @@ create policy "brands_read" on public.brands for select
 create policy "brands_admin_write" on public.brands for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
 
-create policy "enquiries_insert" on public.enquiries for insert
-  to anon, authenticated
-  with check (true);
-create policy "enquiries_admin_read" on public.enquiries for select to authenticated
-  using (public.is_admin());
-create policy "enquiries_admin_update" on public.enquiries for update to authenticated
-  using (public.is_admin()) with check (public.is_admin());
-create policy "enquiries_admin_delete" on public.enquiries for delete to authenticated
-  using (public.is_admin());
-
 insert into storage.buckets (id, name, public)
 values ('site-images', 'site-images', true)
 on conflict (id) do update set public = true;
@@ -242,14 +219,14 @@ insert into public.site_settings (
   'ਮੁੱਖ ਸੜਕ, ਬਧਨੀ ਕਲਾਂ, ਜ਼ਿਲ੍ਹਾ ਮੋਗਾ, ਪੰਜਾਬ - 142037, ਭਾਰਤ',
   '+91 98553 55505',
   '+91 98553 55505',
-  '9:00 AM to 7:00 PM, all 7 days',
-  'ਸਵੇਰੇ 9 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 7 ਵਜੇ ਤੱਕ, ਹਫ਼ਤੇ ਦੇ ਸੱਤੇ ਦਿਨ',
+  '8:00 AM to 7:00 PM, all 7 days',
+  'ਸਵੇਰੇ 8 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 7 ਵਜੇ ਤੱਕ, ਹਫ਼ਤੇ ਦੇ ਸੱਤੇ ਦਿਨ',
   'Badhni Kalan · Moga',
   'ਬਧਨੀ ਕਲਾਂ · ਮੋਗਾ',
   'Electrical and Sanitary fittings for the home and the farm.',
   'ਘਰ ਅਤੇ ਖੇਤ ਲਈ ਬਿਜਲੀ ਅਤੇ ਸੈਨੀਟਰੀ ਫਿਟਿੰਗਾਂ।',
-  'Agricultural supplies, sanitaryware, electrical goods, and everyday hardware. Visit the shop, call, or send an enquiry.',
-  'ਖੇਤੀਬਾੜੀ ਦਾ ਸਮਾਨ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਰੋਜ਼ਾਨਾ ਹਾਰਡਵੇਅਰ। ਦੁਕਾਨ ਆਓ, ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਪੁੱਛਗਿੱਛ ਭੇਜੋ।',
+  'Agricultural supplies, sanitaryware, electrical goods, and everyday hardware. Visit the shop, call, or WhatsApp us.',
+  'ਖੇਤੀਬਾੜੀ ਦਾ ਸਮਾਨ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਰੋਜ਼ਾਨਾ ਹਾਰਡਵੇਅਰ। ਦੁਕਾਨ ਆਓ, ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਵਟਸਐਪ ਭੇਜੋ।',
   'Kisan Hardware Store is on Main road, Badhni Kalan. We keep agricultural tools and fittings, sanitaryware, electrical supplies, and general hardware for homes, farms, and local work.',
   'ਕਿਸਾਨ ਹਾਰਡਵੇਅਰ ਸਟੋਰ ਮੁੱਖ ਸੜਕ, ਬਧਨੀ ਕਲਾਂ ਵਿੱਚ ਹੈ। ਅਸੀਂ ਘਰਾਂ, ਖੇਤਾਂ ਅਤੇ ਸਥਾਨਕ ਕੰਮ ਲਈ ਖੇਤੀਬਾੜੀ ਦੇ ਸੰਦ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਆਮ ਹਾਰਡਵੇਅਰ ਰੱਖਦੇ ਹਾਂ।',
   'https://www.google.com/maps/place/Kisan+Hardware+Store/@30.6796698,75.2939218,17z/data=!3m1!4b1!4m6!3m5!1s0x3910a3cd30f5b401:0xa2d6efd096ef2879!8m2!3d30.6796698!4d75.2939218!16s%2Fg%2F11gc16tjzb'

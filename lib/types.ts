@@ -83,15 +83,3 @@ export type GalleryImage = {
   sort_order: number;
   published: boolean;
 };
-
-export type Enquiry = {
-  id: string;
-  name: string;
-  phone: string;
-  email: string | null;
-  message: string;
-  product_id: string | null;
-  locale: string;
-  created_at: string;
-  read_at: string | null;
-};

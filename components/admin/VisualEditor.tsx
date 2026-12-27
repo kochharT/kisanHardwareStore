@@ -25,24 +25,12 @@ const COPY_GROUPS: Record<string, EditableCopyKey[]> = {
   "copy:allProducts": ["allProducts"],
   "copy:gallery": ["gallery"],
   "copy:about": ["about"],
-  "copy:contact": ["contact", "address", "hours", "phone"],
+  "copy:contact": ["contact", "contactLead", "address", "hours", "phone"],
   "copy:openMap": ["openMap"],
-  "copy:enquire": ["enquire"],
+  "copy:viewProduct": ["viewProduct"],
   "copy:noProducts": ["noProducts"],
   "copy:backToProducts": ["backToProducts"],
   "copy:askPrice": ["askPrice"],
-  "copy:enquiry": [
-    "yourName",
-    "yourPhone",
-    "yourEmail",
-    "yourMessage",
-    "relatedProduct",
-    "sendEnquiry",
-    "sendingEnquiry",
-    "enquirySent",
-    "enquiryError",
-    "whatsapp",
-  ],
   "copy:all": [...EDITABLE_COPY_KEYS],
 };
 
@@ -310,13 +298,13 @@ export function VisualEditor({
                       label={`${COPY_LABELS[key]} (English)`}
                       name={`en.${key}`}
                       defaultValue={copyDefault("en", settings, key)}
-                      area={key === "enquirySent" || key === "enquiryError" || key === "noProducts"}
+                      area={key === "noProducts" || key === "contactLead"}
                     />
                     <Field
                       label={`${COPY_LABELS[key]} (Punjabi)`}
                       name={`pa.${key}`}
                       defaultValue={copyDefault("pa", settings, key)}
-                      area={key === "enquirySent" || key === "enquiryError" || key === "noProducts"}
+                      area={key === "noProducts" || key === "contactLead"}
                     />
                   </div>
                 ))

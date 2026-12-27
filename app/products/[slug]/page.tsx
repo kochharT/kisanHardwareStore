@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { EnquiryForm } from "@/components/EnquiryForm";
+import { ContactButtons } from "@/components/ContactButtons";
 import { PendingLink } from "@/components/PendingLink";
 import { JsonLd } from "@/components/JsonLd";
 import { SiteImage } from "@/components/SiteImage";
@@ -73,13 +73,7 @@ export default async function ProductPage({
         <h1 className="text-3xl font-extrabold tracking-tight">{name}</h1>
         <p className="text-muted">{pick(lang, product.description_en, product.description_pa)}</p>
         <p className="text-xl font-extrabold text-teal-deep" data-edit={product.price == null ? "copy:askPrice" : undefined}>{formatPrice(lang, product.price, copy.askPrice)}</p>
-        <EnquiryForm
-          copy={copy}
-          locale={lang}
-          whatsapp={settings.whatsapp}
-          productId={product.id}
-          productName={name}
-        />
+        <ContactButtons copy={copy} phone={settings.phone} whatsapp={settings.whatsapp} message={name} />
       </div>
     </div>
   );

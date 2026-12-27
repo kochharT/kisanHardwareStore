@@ -494,20 +494,3 @@ export async function savePreviewSection(formData: FormData): Promise<ActionResu
 
   return { ok: false, error: "That section cannot be edited here." };
 }
-
-export async function markEnquiryRead(formData: FormData): Promise<void> {
-  const supabase = await adminClient();
-  const { error } = await supabase
-    .from("enquiries")
-    .update({ read_at: new Date().toISOString() })
-    .eq("id", str(formData, "id", 80));
-  if (error) throw new Error(error.message);
-  revalidatePath("/admin/enquiries");
-}
-
-export async function deleteEnquiry(formData: FormData): Promise<void> {
-  const supabase = await adminClient();
-  const { error } = await supabase.from("enquiries").delete().eq("id", str(formData, "id", 80));
-  if (error) throw new Error(error.message);
-  revalidatePath("/admin/enquiries");
-}

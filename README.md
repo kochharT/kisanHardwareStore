@@ -1,6 +1,6 @@
 # Kisan Hardware Store
 
-Catalog site for Kisan Hardware Store, Main road, Badhni Kalan, Dist. Moga, Punjab. Visitors can browse agricultural, sanitaryware, electrical, and other hardware in English or Punjabi, and send an enquiry.
+Catalog site for Kisan Hardware Store, Main road, Badhni Kalan, Dist. Moga, Punjab. Visitors can browse agricultural, sanitaryware, electrical, and other hardware in English or Punjabi, then call or WhatsApp the shop.
 
 **Stack:** Next.js 15 (App Router) · React · Tailwind · Supabase · Vercel
 
@@ -32,7 +32,7 @@ Without Supabase keys, the public pages use the built-in sample catalog. Admin e
 update public.profiles set role = 'admin' where email = 'you@example.com';
 ```
 
-6. Sign in at `/login`, then manage categories, products, brands, images, gallery, settings, and enquiries at `/admin`.
+6. Sign in at `/login`, then manage categories, products, brands, images, gallery, and settings at `/admin`.
 
 ## Routes
 
@@ -41,8 +41,8 @@ update public.profiles set role = 'admin' where email = 'you@example.com';
 | `/` | Home |
 | `/products` | All products |
 | `/categories/[slug]` | Category list |
-| `/products/[slug]` | Product detail and enquiry |
+| `/products/[slug]` | Product detail, call, and WhatsApp |
 | `/about` | About the store |
-| `/contact` | Address, hours, and enquiry form |
+| `/contact` | Call, WhatsApp, address, and hours |
 | `/login` | Admin sign in |
 | `/admin` | Admin console |

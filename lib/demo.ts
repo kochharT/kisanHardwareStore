@@ -7,16 +7,16 @@ export const demoSettings: SiteSettings = {
   address_pa: "ਮੁੱਖ ਸੜਕ, ਬਧਨੀ ਕਲਾਂ, ਜ਼ਿਲ੍ਹਾ ਮੋਗਾ, ਪੰਜਾਬ - 142037, ਭਾਰਤ",
   phone: "+91 98553 55505",
   whatsapp: "+91 98553 55505",
-  hours_en: "9:00 AM to 7:00 PM, all 7 days",
-  hours_pa: "ਸਵੇਰੇ 9 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 7 ਵਜੇ ਤੱਕ, ਹਫ਼ਤੇ ਦੇ ਸੱਤੇ ਦਿਨ",
+  hours_en: "8:00 AM to 7:00 PM, all 7 days",
+  hours_pa: "ਸਵੇਰੇ 8 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 7 ਵਜੇ ਤੱਕ, ਹਫ਼ਤੇ ਦੇ ਸੱਤੇ ਦਿਨ",
   hero_kicker_en: "Badhni Kalan · Moga",
   hero_kicker_pa: "ਬਧਨੀ ਕਲਾਂ · ਮੋਗਾ",
   hero_title_en: "Electrical and Sanitary fittings for the home and the farm.",
   hero_title_pa: "ਘਰ ਅਤੇ ਖੇਤ ਲਈ ਬਿਜਲੀ ਅਤੇ ਸੈਨੀਟਰੀ ਫਿਟਿੰਗਾਂ।",
   hero_text_en:
-    "Agricultural supplies, sanitaryware, electrical goods, and everyday hardware. Visit the shop, call, or send an enquiry.",
+    "Agricultural supplies, sanitaryware, electrical goods, and everyday hardware. Visit the shop, call, or WhatsApp us.",
   hero_text_pa:
-    "ਖੇਤੀਬਾੜੀ ਦਾ ਸਮਾਨ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਰੋਜ਼ਾਨਾ ਹਾਰਡਵੇਅਰ। ਦੁਕਾਨ ਆਓ, ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਪੁੱਛਗਿੱਛ ਭੇਜੋ।",
+    "ਖੇਤੀਬਾੜੀ ਦਾ ਸਮਾਨ, ਸੈਨੀਟਰੀਵੇਅਰ, ਬਿਜਲੀ ਦਾ ਸਮਾਨ ਅਤੇ ਰੋਜ਼ਾਨਾ ਹਾਰਡਵੇਅਰ। ਦੁਕਾਨ ਆਓ, ਫ਼ੋਨ ਕਰੋ ਜਾਂ ਵਟਸਐਪ ਭੇਜੋ।",
   about_en:
     "Kisan Hardware Store is on Main road, Badhni Kalan. We keep agricultural tools and fittings, sanitaryware, electrical supplies, and general hardware for homes, farms, and local work. Tell us what you need and we will help you find the right item.",
   about_pa:

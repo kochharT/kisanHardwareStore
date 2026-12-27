@@ -76,11 +76,11 @@ export function storeJsonLd(settings: SiteSettings) {
       { "@type": "City", name: "Moga" },
       { "@type": "State", name: "Punjab" },
     ],
-    openingHours: "Mo-Su 09:00-19:00",
+    openingHours: "Mo-Su 08:00-19:00",
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
       dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "09:00",
+      opens: "08:00",
       closes: "19:00",
     },
     hasMap: settings.map_url || undefined,

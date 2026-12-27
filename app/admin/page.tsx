@@ -1,13 +1,11 @@
 import { PendingLink } from "@/components/PendingLink";
-import { getCategories, getEnquiries, getProducts } from "@/lib/data";
+import { getCategories, getProducts } from "@/lib/data";
 
 export default async function AdminHomePage() {
-  const [categories, products, enquiries] = await Promise.all([
+  const [categories, products] = await Promise.all([
     getCategories(true),
     getProducts({ includeHidden: true }),
-    getEnquiries(),
   ]);
-  const unread = enquiries.filter((item) => !item.read_at).length;
 
   return (
     <div className="grid gap-3">
@@ -27,7 +25,7 @@ export default async function AdminHomePage() {
         </span>
       </PendingLink>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-2">
         <PendingLink href="/admin/categories" className="bg-card shadow-card rounded-[22px] border border-line p-5">
           <p className="text-sm font-bold text-muted">Categories</p>
           <p className="text-3xl font-extrabold">{categories.length}</p>
@@ -35,10 +33,6 @@ export default async function AdminHomePage() {
         <PendingLink href="/admin/products" className="bg-card shadow-card rounded-[22px] border border-line p-5">
           <p className="text-sm font-bold text-muted">Products</p>
           <p className="text-3xl font-extrabold">{products.length}</p>
-        </PendingLink>
-        <PendingLink href="/admin/enquiries" className="bg-card shadow-card rounded-[22px] border border-line p-5">
-          <p className="text-sm font-bold text-muted">Unread enquiries</p>
-          <p className="text-3xl font-extrabold">{unread}</p>
         </PendingLink>
       </div>
     </div>

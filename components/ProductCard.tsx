@@ -24,7 +24,7 @@ export function ProductCard({ product, lang, copy }: { product: Product; lang: L
             {pick(lang, product.description_en, product.description_pa)}
           </p>
           <p className="font-extrabold text-teal-deep" data-edit={product.price == null ? "copy:askPrice" : undefined}>{formatPrice(lang, product.price, copy.askPrice)}</p>
-          <span className="text-sm font-extrabold text-teal-deep">{copy.enquire}</span>
+          <span className="text-sm font-extrabold text-teal-deep" data-edit="copy:viewProduct">{copy.viewProduct}</span>
         </div>
       </PendingLink>
     </article>
