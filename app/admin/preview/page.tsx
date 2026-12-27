@@ -13,9 +13,10 @@ export default async function AdminPreviewPage() {
   return (
     <div className="relative left-1/2 grid w-screen max-w-[1400px] -translate-x-1/2 gap-3 px-3.5 sm:px-4">
       <div>
-        <h2 className="text-2xl font-extrabold tracking-tight">Preview</h2>
+        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-teal-deep">Preview mode</p>
+        <h2 className="text-2xl font-extrabold tracking-tight">Edit in preview mode</h2>
         <p className="text-sm text-muted">
-          See the full site, click a section, and edit the text. Saved changes appear in the preview.
+          Click a section on the live site, then save. The preview updates with the new text.
         </p>
       </div>
       <VisualEditor

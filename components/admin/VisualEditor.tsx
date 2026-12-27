@@ -236,7 +236,7 @@ export function VisualEditor({
           />
         </div>
         <p className="text-sm text-muted">
-          The preview shows the live site. Click a highlighted section to edit it. Use the buttons above to move between pages.
+          Click a highlighted section to edit it. Use the buttons above to move between pages.
         </p>
       </div>
 

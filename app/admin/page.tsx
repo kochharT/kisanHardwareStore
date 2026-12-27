@@ -10,23 +10,37 @@ export default async function AdminHomePage() {
   const unread = enquiries.filter((item) => !item.read_at).length;
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-      <Link href="/admin/preview" className="bg-card shadow-card rounded-[22px] border border-line p-5 sm:col-span-2 lg:col-span-1">
-        <p className="text-sm font-bold text-muted">Preview</p>
-        <p className="mt-2 text-lg font-extrabold">Edit the site by clicking it</p>
+    <div className="grid gap-3">
+      <Link
+        href="/admin/preview"
+        className="bg-hero shadow-card grid gap-4 rounded-[22px] border border-white/70 p-5 sm:grid-cols-[1fr_auto] sm:items-center sm:p-6"
+      >
+        <div className="grid gap-1">
+          <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-teal-deep">Preview mode</p>
+          <h2 className="text-2xl font-extrabold tracking-tight">Edit in preview mode</h2>
+          <p className="max-w-[46ch] text-sm text-muted">
+            Open the live site, click a section, and change the text there.
+          </p>
+        </div>
+        <span className="bg-cta shadow-cta inline-flex min-h-11 w-fit items-center rounded-full px-5 text-sm font-extrabold text-white">
+          Open preview
+        </span>
       </Link>
-      <Link href="/admin/categories" className="bg-card shadow-card rounded-[22px] border border-line p-5">
-        <p className="text-sm font-bold text-muted">Categories</p>
-        <p className="text-3xl font-extrabold">{categories.length}</p>
-      </Link>
-      <Link href="/admin/products" className="bg-card shadow-card rounded-[22px] border border-line p-5">
-        <p className="text-sm font-bold text-muted">Products</p>
-        <p className="text-3xl font-extrabold">{products.length}</p>
-      </Link>
-      <Link href="/admin/enquiries" className="bg-card shadow-card rounded-[22px] border border-line p-5">
-        <p className="text-sm font-bold text-muted">Unread enquiries</p>
-        <p className="text-3xl font-extrabold">{unread}</p>
-      </Link>
+
+      <div className="grid gap-3 sm:grid-cols-3">
+        <Link href="/admin/categories" className="bg-card shadow-card rounded-[22px] border border-line p-5">
+          <p className="text-sm font-bold text-muted">Categories</p>
+          <p className="text-3xl font-extrabold">{categories.length}</p>
+        </Link>
+        <Link href="/admin/products" className="bg-card shadow-card rounded-[22px] border border-line p-5">
+          <p className="text-sm font-bold text-muted">Products</p>
+          <p className="text-3xl font-extrabold">{products.length}</p>
+        </Link>
+        <Link href="/admin/enquiries" className="bg-card shadow-card rounded-[22px] border border-line p-5">
+          <p className="text-sm font-bold text-muted">Unread enquiries</p>
+          <p className="text-3xl font-extrabold">{unread}</p>
+        </Link>
+      </div>
     </div>
   );
 }
